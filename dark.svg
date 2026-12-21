@@ -127,6 +127,6 @@
 <text x="494" y="450" fill="#f5c2e7" >Project commits</text>
 <path d="M641 446H914.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="450" fill="#89b4fa" text-anchor="end">165</text>
 <text x="494" y="468" fill="#f5c2e7" >Project lines</text>
-<path d="M622.6 464H813.2" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="468" fill="#89b4fa" text-anchor="end"><tspan fill="#a6e3a1">+51,753</tspan> / <tspan fill="#f38ba8">−296</tspan></text>
+<path d="M622.6 464H804" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="468" fill="#89b4fa" text-anchor="end"><tspan fill="#a6e3a1">+51,753</tspan> / <tspan fill="#f38ba8">−296</tspan></text>
 <text x="494" y="508" fill="#a6e3a1" >$ </text>
 <rect class="cursor" x="515" y="493" width="10" height="18" fill="#a6e3a1"/><rect x="751" y="491" width="25" height="19" fill="#737895"/><rect x="776" y="491" width="25" height="19" fill="#f5c2e7"/><rect x="801" y="491" width="25" height="19" fill="#fab387"/><rect x="826" y="491" width="25" height="19" fill="#e5c07b"/><rect x="851" y="491" width="25" height="19" fill="#a6e3a1"/><rect x="876" y="491" width="25" height="19" fill="#89b4fa"/><rect x="901" y="491" width="25" height="19" fill="#b4befe"/><rect x="926" y="491" width="25" height="19" fill="#cdd6f4"/></svg>
