@@ -4,7 +4,10 @@ on:
     - cron: '17 4 * * *'
   workflow_dispatch:
   push:
-    paths: ['render.mjs', '.github/workflows/snake.yml']
+    paths: ['profile.txt', 'render.mjs', '.github/workflows/snake.yml']
+concurrency:
+  group: terminal-profile
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -18,14 +21,13 @@ jobs:
       - run: |
           set -eu
           command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
-          count=$(gh api users/mann4u --jq .public_repos)
           curl -fsSL --retry 2 https://avatars.githubusercontent.com/u/56524912 -o /tmp/avatar.jpg
-          node render.mjs /tmp/avatar.jpg "$count"
+          node render.mjs /tmp/avatar.jpg
           git add dark.svg light.svg
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh portrait and public repository count'
+          git commit -m 'Refresh profile cards'
           git push
         env:
           GH_TOKEN: ${{ github.token }}
