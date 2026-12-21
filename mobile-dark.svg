@@ -112,12 +112,12 @@
 <path d="M613.4 343H702.8" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="347" fill="#89b4fa" text-anchor="end">Test first-turn tool calls</text>
 <text x="494" y="366" fill="#f5c2e7" >sse-inspector</text>
 <path d="M622.6 362H675.2" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="366" fill="#89b4fa" text-anchor="end">Record and replay SSE streams</text>
-<text x="494" y="392" fill="#a6e3a1" font-weight="bold">~/github</text>
-<text x="494" y="411" fill="#f5c2e7" >Public repos</text>
-<path d="M613.4 407H748.8" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="411" fill="#89b4fa" text-anchor="end">6 non-forks / 4 forks</text>
-<text x="494" y="430" fill="#f5c2e7" >Project commits</text>
-<path d="M641 426H914.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="430" fill="#89b4fa" text-anchor="end">159</text>
-<text x="494" y="449" fill="#f5c2e7" >Project lines</text>
-<path d="M622.6 445H804" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="449" fill="#89b4fa" text-anchor="end"><tspan fill="#a6e3a1">+34,684</tspan> / <tspan fill="#f38ba8">−264</tspan></text>
+<text x="494" y="392" fill="#a6e3a1" font-weight="bold">~/github-public</text>
+<text x="494" y="411" fill="#f5c2e7" >Repos</text>
+<path d="M549 407H748.8" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="411" fill="#89b4fa" text-anchor="end">6 non-forks / 4 forks</text>
+<text x="494" y="430" fill="#f5c2e7" >Commits</text>
+<path d="M567.4 426H914.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="430" fill="#89b4fa" text-anchor="end">159</text>
+<text x="494" y="449" fill="#f5c2e7" >Lines</text>
+<path d="M549 445H804" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="449" fill="#89b4fa" text-anchor="end"><tspan fill="#a6e3a1">+34,684</tspan> / <tspan fill="#f38ba8">−264</tspan></text>
 <text x="494" y="480" fill="#a6e3a1" >$ </text>
 <rect class="cursor" x="515" y="465" width="10" height="18" fill="#a6e3a1"/><rect x="751" y="463" width="25" height="19" fill="#737895"/><rect x="776" y="463" width="25" height="19" fill="#f5c2e7"/><rect x="801" y="463" width="25" height="19" fill="#fab387"/><rect x="826" y="463" width="25" height="19" fill="#e5c07b"/><rect x="851" y="463" width="25" height="19" fill="#a6e3a1"/><rect x="876" y="463" width="25" height="19" fill="#89b4fa"/><rect x="901" y="463" width="25" height="19" fill="#b4befe"/><rect x="926" y="463" width="25" height="19" fill="#cdd6f4"/></g></svg>
