@@ -21,7 +21,7 @@ desklet = Ask AI from any Windows app
 toolcall-lab = Test first-turn tool calls
 sse-inspector = Record and replay SSE streams
 
-[github]
-Public repos = {repos}
-Project commits = {commits}
-Project lines = {lines}
+[github-public]
+Repos = {repos}
+Commits = {commits}
+Lines = {lines}
