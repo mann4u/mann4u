@@ -23,7 +23,10 @@ jobs:
           command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
           curl -fsSL --retry 2 https://avatars.githubusercontent.com/u/56524912 -o /tmp/avatar.jpg
           node render.mjs /tmp/avatar.jpg
-          git add dark.svg light.svg
+          # Change the README image URLs only when the rendered cards change.
+          version=$(sha256sum dark.svg light.svg | sha256sum | cut -c1-16)
+          sed -Ei "s@(\\./(dark|light)\\.svg)(\\?v=[a-f0-9]+)?\"@\\1?v=${version}\"@g" README.md
+          git add dark.svg light.svg README.md
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
