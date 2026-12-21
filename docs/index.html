@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASCII Lab — Mann</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:0 4vw 30px;background:#101119;color:#ebeaf7;font:14px system-ui;color-scheme:dark}header,footer,.bar,label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header,footer{padding:21px 0;font:14px monospace}header{border-bottom:1px solid #343440}footer{border-top:1px solid #343440;margin-top:25px}b,output,a{color:#acf1cb;text-decoration:none}strong{font: bold 21px monospace}main{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;margin-top:26px}article,aside{min-width:0}figure{position:relative;margin:0;background:#1e1e2e;border-radius:15px;overflow:hidden;border:1px solid #39394d}canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:none}figcaption{padding:14px 18px;background:#181924;font:14px monospace}button,select,.upload{font:inherit;border:1px solid #414154;background:#212230;padding:9px 12px;border-radius:8px;cursor:pointer;color:inherit}button:hover,select:hover,.upload:hover{border-color:#acf1cb}button:active{transform:translateY(1px)}.upload{background:#acf1cb;color:#141625;font-weight:600}h1{letter-spacing:-2px;font: bold 40px monospace;margin:5px 0 10px}small,p,footer,summary{color:#aaaabd;line-height:1.7}small{font:12px monospace;letter-spacing:1px}p{margin:6px 0 15px}label{margin:12px 0 4px}input{accent-color:#bba6ff}input[type=range]{width:100%;margin:4px 0}select{padding:6px 10px}hr{border:0;border-top:1px solid #343440;margin:18px 0}nav button{flex:1;padding:9px 4px}#timeline{margin:15px 0;accent-color:#acf1cb}summary{cursor:pointer;margin-top:16px}#hint{font:13px monospace;color:#cdb7ff;min-height:20px;margin:12px 0}#stage{color:#acf1cb}#meta{color:#aaaabd}output{font:14px monospace}footer{flex-wrap:wrap}#m{border:0;background:none;color:#bba6ff} @media(max-width:740px){main{grid-template-columns:1fr;gap:12px}header{padding:14px 0}h1{font-size:32px}main{margin-top:14px}#meta{font-size:12px}figcaption{padding:11px}aside{padding-bottom:10px}}
+</style>
+<header><strong><b>₍^. .^₎</b> ASCII Lab</strong><nav><button id="home">双猫示例</button><button class="upload" id="pick">导入图片 ↑</button></nav></header>
+<input hidden type=file id="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<main><article>
+<figure><canvas id="screen" width="1440" height="1440" aria-label="照片转换为字符画的交互预览"></canvas><figcaption class="bar"><span id="stage"></span><span id="meta"></span></figcaption></figure>
+<input type=range id="timeline" min=0 max=8000 value=0 aria-label="动画进度">
+<nav><button id="play">Ⅱ 暂停</button><button id="again">↻ 重播</button><button id="finish">查看成品</button></nav>
+<div id="hint" role=status></div>
+</article><aside>
+<small>01 / IMAGE → TEXT</small><h1>像素变字符</h1>
+<p>拖动进度条看转换过程。移动光标透视原图，按住涂抹，点击查看单个字符。</p>
+<div id="sliders"></div>
+<label>字符集<select id="set"><option>Neofetch</option><option>ASCII</option><option>Braille</option></select></label>
+<label>配色<select id="color"><option>月光紫</option><option>原图色</option><option>Matrix</option></select></label>
+<label>出现方式<select id="effect"><option>逐行扫描</option><option>随机浮现</option><option>数字雨</option></select></label>
+<label>反转明暗<input type=checkbox id="invert"></label>
+<hr><div class="bar"><small>02 / EXPORT</small><button id="reset">恢复默认</button></div>
+<p>拖入或选择照片，仅在本机处理。</p>
+<nav><button id="png">PNG ↓</button><button id="svg">SVG ↓</button><button id="txt">TXT ↓</button><button id="md">复制 MD</button></nav>
+<details><summary>亮度如何变成字符？</summary><p>将照片缩小到字符网格，按红、绿、蓝三个通道的权重计算亮度，再应用对比度、亮度和 Gamma 校正。越亮的格子使用越密的字符。Markdown 会复制成等宽代码块。</p></details>
+</aside></main><footer><a href="https://github.com/mann4u">← mann4u@github</a><button id="m">$ cat cat ▊</button></footer>
+<script src="lab.js"></script></html>
