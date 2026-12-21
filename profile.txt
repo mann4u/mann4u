@@ -2,19 +2,14 @@
 # [分组名] 创建分组。可以增删、移动整行。花括号代表自动数据。
 # 提交后自动刷新深浅两版。此文件公开，隐藏的内容也能在仓库中看到。
 
-Name = Mann
 Role = AI Agent Developer
-Location = Shenzhen, China
-# Website 只改显示文字，整张卡片的跳转地址在 README.md 中修改。
-Website = mann4u.github.io
-Off duty = Football, strength training
+Uptime = {uptime}
+Off duty = Football, Hiking, Fitness
 
 [tech-stack]
-Languages = Python, C++
-Frameworks = FastAPI, LangGraph
-Data = SQLite, JSONL
-Protocols = HTTP, SSE
-Tools = Git, uv, pytest, VS Code
+Languages = Python, C++, JavaScript
+Frameworks = vLLM, FastAPI, LangGraph
+Tools = Pi, Herdr, Zed
 
 [what-i-do]
 Build = Desktop assistants and CLI tools
@@ -27,7 +22,6 @@ toolcall-lab = Test first-turn tool calls
 sse-inspector = Record and replay SSE streams
 
 [github]
-Account age = {uptime}
 Public repos = {repos}
 Project commits = {commits}
 Project lines = {lines}
