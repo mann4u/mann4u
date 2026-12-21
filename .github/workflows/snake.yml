@@ -1,26 +1,29 @@
-name: Generate contribution snake
-
+name: Refresh terminal profile
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: '17 4 * * *'
   workflow_dispatch:
-
+  push:
+    paths: ['render.mjs', '.github/workflows/snake.yml']
 permissions:
   contents: write
-
 jobs:
-  generate:
+  refresh:
+    if: github.repository == 'mann4u/mann4u'
     runs-on: ubuntu-latest
     steps:
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: mann4u
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      - uses: crazy-max/ghaction-github-pages@v4
-        with:
-          build_dir: dist
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+          count=$(gh api users/mann4u --jq .public_repos)
+          curl -fsSL --retry 2 https://avatars.githubusercontent.com/u/56524912 -o /tmp/avatar.jpg
+          node render.mjs /tmp/avatar.jpg "$count"
+          git add dark.svg light.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh portrait and public repository count'
+          git push
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BUILD_CONCURRENCY: 10
+          GH_TOKEN: ${{ github.token }}
