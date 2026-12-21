@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="985" height="555" viewBox="0 0 985 555" font-family="DejaVu Sans Mono,monospace" fill="#4c4f69" font-size="15">
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" viewBox="0 0 985 530" font-family="DejaVu Sans Mono,monospace" fill="#4c4f69" font-size="15">
 <title>Mann · two cats and a terminal</title>
 <style>text{white-space:pre}@media(prefers-reduced-motion:no-preference){.cursor{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}.portrait{animation:reveal .8s ease-out}@keyframes reveal{from{opacity:.3}}}</style>
-<rect width="985" height="555" rx="16" fill="#eff1f5"/>
+<rect width="985" height="530" rx="16" fill="#eff1f5"/>
 <g class="portrait" font-size="4.54" xml:space="preserve">
 <text x="23" y="49" textLength="438" lengthAdjust="spacingAndGlyphs">....            x###xxxx+:     .:.+#+::.                           ..........:::::::::::++++++++++++++++++++++++++++++++++:::::::::::++++++++++++++++++++++x#x##</text>
 <text x="23" y="54.475" textLength="438" lengthAdjust="spacingAndGlyphs">:..........    :░░##xxxxxx+:      .+.                             .::::......:::::::::::+++++++++++++++++++++++++++::::::::::::::::::::+++++++++++++++++++xx####</text>
@@ -85,49 +85,39 @@
 <text x="23" y="481.525" textLength="438" lengthAdjust="spacingAndGlyphs">++x░▒▓░#░▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒#:.........::::::::++:+++++::::::::...::::::::::::::+++++xxx#xxxxxxxxxxxxxx++++++++xxxxxxxxxxxx############</text>
 </g>
 <text x="494" y="30" fill="#167241" font-weight="bold" font-size="19">mann4u@github</text>
-<text x="494" y="51" fill="#8839ef" >Name</text>
-<path d="M539.8 47H905.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="51" fill="#1e66f5" text-anchor="end">Mann</text>
-<text x="494" y="69" fill="#8839ef" >Role</text>
-<path d="M539.8 65H776.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="69" fill="#1e66f5" text-anchor="end">AI Agent Developer</text>
-<text x="494" y="87" fill="#8839ef" >Location</text>
-<path d="M576.6 83H804" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="87" fill="#1e66f5" text-anchor="end">Shenzhen, China</text>
-<text x="494" y="105" fill="#8839ef" >Website</text>
-<path d="M567.4 101H794.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="105" fill="#1e66f5" text-anchor="end">mann4u.github.io</text>
-<text x="494" y="123" fill="#8839ef" >Off duty</text>
-<path d="M576.6 119H693.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="123" fill="#1e66f5" text-anchor="end">Football, strength training</text>
-<text x="494" y="148" fill="#167241" font-weight="bold">~/tech-stack</text>
-<text x="494" y="166" fill="#8839ef" >Languages</text>
-<path d="M585.8 162H840.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="166" fill="#1e66f5" text-anchor="end">Python, C++</text>
-<text x="494" y="184" fill="#8839ef" >Frameworks</text>
-<path d="M595 180H776.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="184" fill="#1e66f5" text-anchor="end">FastAPI, LangGraph</text>
-<text x="494" y="202" fill="#8839ef" >Data</text>
-<path d="M539.8 198H822.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="202" fill="#1e66f5" text-anchor="end">SQLite, JSONL</text>
-<text x="494" y="220" fill="#8839ef" >Protocols</text>
-<path d="M585.8 216H859.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="220" fill="#1e66f5" text-anchor="end">HTTP, SSE</text>
-<text x="494" y="238" fill="#8839ef" >Tools</text>
-<path d="M549 234H721.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="238" fill="#1e66f5" text-anchor="end">Git, uv, pytest, VS Code</text>
-<text x="494" y="263" fill="#167241" font-weight="bold">~/what-i-do</text>
-<text x="494" y="281" fill="#8839ef" >Build</text>
-<path d="M549 277H647.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="281" fill="#1e66f5" text-anchor="end">Desktop assistants and CLI tools</text>
-<text x="494" y="299" fill="#8839ef" >Evaluate</text>
-<path d="M576.6 295H684.4000000000001" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="299" fill="#1e66f5" text-anchor="end">Tool selection and arguments</text>
-<text x="494" y="317" fill="#8839ef" >Debug</text>
-<path d="M549 313H675.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="317" fill="#1e66f5" text-anchor="end">Stalls in streaming responses</text>
-<text x="494" y="342" fill="#167241" font-weight="bold">~/featured-projects</text>
-<text x="494" y="360" fill="#8839ef" >desklet</text>
-<path d="M567.4 356H693.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="360" fill="#1e66f5" text-anchor="end">Ask AI from any Windows app</text>
-<text x="494" y="378" fill="#8839ef" >toolcall-lab</text>
-<path d="M613.4 374H702.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="378" fill="#1e66f5" text-anchor="end">Test first-turn tool calls</text>
-<text x="494" y="396" fill="#8839ef" >sse-inspector</text>
-<path d="M622.6 392H675.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="396" fill="#1e66f5" text-anchor="end">Record and replay SSE streams</text>
-<text x="494" y="421" fill="#167241" font-weight="bold">~/github</text>
-<text x="494" y="439" fill="#8839ef" >Account age</text>
-<path d="M604.2 435H896" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="439" fill="#1e66f5" text-anchor="end">7y 2m</text>
-<text x="494" y="457" fill="#8839ef" >Public repos</text>
-<path d="M613.4 453H748.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="457" fill="#1e66f5" text-anchor="end">7 non-forks / 4 forks</text>
-<text x="494" y="475" fill="#8839ef" >Project commits</text>
-<path d="M641 471H914.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="475" fill="#1e66f5" text-anchor="end">165</text>
-<text x="494" y="493" fill="#8839ef" >Project lines</text>
-<path d="M622.6 489H804" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="493" fill="#1e66f5" text-anchor="end"><tspan fill="#167241">+51,753</tspan> / <tspan fill="#c02648">−296</tspan></text>
-<text x="494" y="533" fill="#167241" >$ </text>
-<rect class="cursor" x="515" y="518" width="10" height="18" fill="#167241"/><rect x="751" y="516" width="25" height="19" fill="#9399b2"/><rect x="776" y="516" width="25" height="19" fill="#8839ef"/><rect x="801" y="516" width="25" height="19" fill="#fab387"/><rect x="826" y="516" width="25" height="19" fill="#e5c07b"/><rect x="851" y="516" width="25" height="19" fill="#167241"/><rect x="876" y="516" width="25" height="19" fill="#1e66f5"/><rect x="901" y="516" width="25" height="19" fill="#b4befe"/><rect x="926" y="516" width="25" height="19" fill="#4c4f69"/></svg>
+<text x="494" y="51" fill="#8839ef" >Role</text>
+<path d="M539.8 47H776.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="51" fill="#1e66f5" text-anchor="end">AI Agent Developer</text>
+<text x="494" y="69" fill="#8839ef" >Uptime</text>
+<path d="M558.2 65H896" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="69" fill="#1e66f5" text-anchor="end">7y 2m</text>
+<text x="494" y="87" fill="#8839ef" >Off duty</text>
+<path d="M576.6 83H712" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="87" fill="#1e66f5" text-anchor="end">Football, Hiking, Fitness</text>
+<text x="494" y="112" fill="#167241" font-weight="bold">~/tech-stack</text>
+<text x="494" y="130" fill="#8839ef" >Languages</text>
+<path d="M585.8 126H730.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="130" fill="#1e66f5" text-anchor="end">Python, C++, JavaScript</text>
+<text x="494" y="148" fill="#8839ef" >Frameworks</text>
+<path d="M595 144H721.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="148" fill="#1e66f5" text-anchor="end">vLLM, FastAPI, LangGraph</text>
+<text x="494" y="166" fill="#8839ef" >Tools</text>
+<path d="M549 162H813.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="166" fill="#1e66f5" text-anchor="end">Pi, Herdr, Zed</text>
+<text x="494" y="191" fill="#167241" font-weight="bold">~/what-i-do</text>
+<text x="494" y="209" fill="#8839ef" >Build</text>
+<path d="M549 205H647.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="209" fill="#1e66f5" text-anchor="end">Desktop assistants and CLI tools</text>
+<text x="494" y="227" fill="#8839ef" >Evaluate</text>
+<path d="M576.6 223H684.4000000000001" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="227" fill="#1e66f5" text-anchor="end">Tool selection and arguments</text>
+<text x="494" y="245" fill="#8839ef" >Debug</text>
+<path d="M549 241H675.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="245" fill="#1e66f5" text-anchor="end">Stalls in streaming responses</text>
+<text x="494" y="270" fill="#167241" font-weight="bold">~/featured-projects</text>
+<text x="494" y="288" fill="#8839ef" >desklet</text>
+<path d="M567.4 284H693.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="288" fill="#1e66f5" text-anchor="end">Ask AI from any Windows app</text>
+<text x="494" y="306" fill="#8839ef" >toolcall-lab</text>
+<path d="M613.4 302H702.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="306" fill="#1e66f5" text-anchor="end">Test first-turn tool calls</text>
+<text x="494" y="324" fill="#8839ef" >sse-inspector</text>
+<path d="M622.6 320H675.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="324" fill="#1e66f5" text-anchor="end">Record and replay SSE streams</text>
+<text x="494" y="349" fill="#167241" font-weight="bold">~/github</text>
+<text x="494" y="367" fill="#8839ef" >Public repos</text>
+<path d="M613.4 363H748.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="367" fill="#1e66f5" text-anchor="end">7 non-forks / 4 forks</text>
+<text x="494" y="385" fill="#8839ef" >Project commits</text>
+<path d="M641 381H914.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="385" fill="#1e66f5" text-anchor="end">165</text>
+<text x="494" y="403" fill="#8839ef" >Project lines</text>
+<path d="M622.6 399H804" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="403" fill="#1e66f5" text-anchor="end"><tspan fill="#167241">+51,753</tspan> / <tspan fill="#c02648">−296</tspan></text>
+<text x="494" y="508" fill="#167241" >$ </text>
+<rect class="cursor" x="515" y="493" width="10" height="18" fill="#167241"/><rect x="751" y="491" width="25" height="19" fill="#9399b2"/><rect x="776" y="491" width="25" height="19" fill="#8839ef"/><rect x="801" y="491" width="25" height="19" fill="#fab387"/><rect x="826" y="491" width="25" height="19" fill="#e5c07b"/><rect x="851" y="491" width="25" height="19" fill="#167241"/><rect x="876" y="491" width="25" height="19" fill="#1e66f5"/><rect x="901" y="491" width="25" height="19" fill="#b4befe"/><rect x="926" y="491" width="25" height="19" fill="#4c4f69"/></svg>
