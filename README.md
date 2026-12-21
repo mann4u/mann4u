@@ -1,4 +1,4 @@
-<a href="https://mann4u-ascii-lab.hopefulbean64.chatgpt.site">
+<a href="https://mann4u.github.io/mann4u/">
   <picture>
     <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="./mobile-dark.svg?v=baca4e3b30a89c41">
     <source media="(max-width: 760px)" srcset="./mobile-light.svg?v=baca4e3b30a89c41">
