@@ -1,0 +1,30 @@
+# 每行一项，修改等号右侧即可。行首加 # 隐藏，删除 # 恢复。
+# [分组名] 创建分组。可以增删、移动整行。花括号代表自动数据。
+# 提交后自动刷新深浅两版。此文件公开，隐藏的内容也能在仓库中看到。
+
+Name = Mann
+Location = Shenzhen, China
+GitHub uptime = {uptime}
+Role = AI Agent Developer
+OS = macOS, Windows, OpenWrt
+Languages = Python, C++
+Spoken = Chinese, English
+Editor = VS Code
+Focus = Tool calling, RAG, automation
+
+[beyond-code]
+Sports = Football, fitness
+Club = FC Barcelona
+Player = Lionel Messi
+Hobbies = Hardware, home networking
+
+[contact]
+Website = mann4u.github.io
+GitHub = @mann4u
+
+[github]
+Public repos = {repos}
+Stars = {stars}
+Followers = {followers}
+Project commits = {commits}
+Project lines = {lines}
