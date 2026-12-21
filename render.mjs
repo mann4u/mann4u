@@ -13,7 +13,7 @@ for(const r of own){
  if(!/^[a-zA-Z0-9_.-]+$/.test(r.name))throw Error('Bad repository name')
  const dir=run('mktemp','-d').trim()
  run('git','clone','--quiet','--single-branch','--no-tags','--no-checkout','https://github.com/mann4u/'+r.name+'.git',dir)
- for(const line of run('git','-C',dir,'log','--no-merges','--format=COMMIT','--numstat').split('\n')){
+ for(const line of run('git','-C',dir,'log','--no-merges','--format=tformat:COMMIT','--numstat').split('\n')){
    if(line==='COMMIT')commits++
    const m=/^(\d+)\s+(\d+)\s/.exec(line)
    if(m){added+=Number(m[1]);removed+=Number(m[2])}
