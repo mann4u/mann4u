@@ -14,6 +14,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.publish.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
@@ -31,3 +33,30 @@ jobs:
           enablement: true
       - id: publish
         uses: actions/deploy-pages@v4
+  connect:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Verify public site and switch only the previous lab link
+        env:
+          SITE: ${{ needs.deploy.outputs.site }}
+        run: |
+          set -eu
+          old=https://mann4u-ascii-lab.hopefulbean64.chatgpt.site
+          grep -Fq "href=\"$old\"" README.md || exit 0
+          test "${SITE%/}" = 'https://mann4u.github.io/mann4u'
+          for file in index.html lab.js cats.jpg; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 20 "${SITE%/}/$file" -o "$RUNNER_TEMP/$file"
+            cmp "docs/$file" "$RUNNER_TEMP/$file"
+          done
+          sed -i 's|href="https://mann4u-ascii-lab\.hopefulbean64\.chatgpt\.site"|href="https://mann4u.github.io/mann4u/"|' README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'Link the verified GitHub Pages lab from the profile'
+          git push
