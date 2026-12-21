@@ -19,12 +19,26 @@ for(const r of own){
    if(m){added+=Number(m[1]);removed+=Number(m[2])}
  }
 }
-const start=new Date(u.created_at), now=new Date()
-const months=(now.getUTCFullYear()-start.getUTCFullYear())*12+now.getUTCMonth()-start.getUTCMonth()-Number(now.getUTCDate()<start.getUTCDate())
+// Calendar duration since the GitHub account was created (UTC dates).
+function formatUptime(createdAt, currentDate=new Date()){
+ const start=new Date(createdAt)
+ const today=new Date(Date.UTC(currentDate.getUTCFullYear(),currentDate.getUTCMonth(),currentDate.getUTCDate()))
+ function anniversary(months){
+   const first=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+months,1))
+   const last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate()
+   return new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),Math.min(start.getUTCDate(),last)))
+ }
+ let months=(today.getUTCFullYear()-start.getUTCFullYear())*12+today.getUTCMonth()-start.getUTCMonth()
+ if(anniversary(months)>today) months--
+ months=Math.max(0,months)
+ const days=Math.max(0,Math.round((today-anniversary(months))/86400000))
+ return [[Math.floor(months/12),'year'],[months%12,'month'],[days,'day']]
+   .map(([n,unit])=>n+' '+unit+(n===1?'':'s')).join(', ')
+}
 const fmt=n=>n.toLocaleString('en-US')
 const plus='+'+fmt(added),minus='−'+fmt(removed)
 const stats={
- '{uptime}':Math.floor(months/12)+'y '+months%12+'m',
+ '{uptime}':formatUptime(u.created_at),
  '{repos}':own.length+' non-forks / '+(repos.length-own.length)+' forks',
  '{stars}':fmt(own.reduce((n,r)=>n+r.stargazers_count,0)),
  '{followers}':fmt(u.followers), '{commits}':fmt(commits), '{lines}':plus+' / '+minus
