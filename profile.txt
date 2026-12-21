@@ -3,29 +3,31 @@
 # 提交后自动刷新深浅两版。此文件公开，隐藏的内容也能在仓库中看到。
 
 Name = Mann
-Location = Shenzhen, China
-GitHub uptime = {uptime}
 Role = AI Agent Developer
-OS = macOS, Windows, OpenWrt
-Languages = Python, C++
-Spoken = Chinese, English
-Editor = VS Code
-Focus = Tool calling, RAG, automation
-
-[beyond-code]
-Sports = Football, fitness
-Club = FC Barcelona
-Player = Lionel Messi
-Hobbies = Hardware, home networking
-
-[contact]
+Location = Shenzhen, China
 # Website 只改显示文字，整张卡片的跳转地址在 README.md 中修改。
 Website = mann4u.github.io
-GitHub = @mann4u
+Off duty = Football, strength training
+
+[tech-stack]
+Languages = Python, C++
+Frameworks = FastAPI, LangGraph
+Data = SQLite, JSONL
+Protocols = HTTP, SSE
+Tools = Git, uv, pytest, VS Code
+
+[what-i-do]
+Build = Desktop assistants and CLI tools
+Evaluate = Tool selection and arguments
+Debug = Stalls in streaming responses
+
+[featured-projects]
+desklet = Ask AI from any Windows app
+toolcall-lab = Test first-turn tool calls
+sse-inspector = Record and replay SSE streams
 
 [github]
+Account age = {uptime}
 Public repos = {repos}
-Stars = {stars}
-Followers = {followers}
 Project commits = {commits}
 Project lines = {lines}
