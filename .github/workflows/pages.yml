@@ -27,12 +27,13 @@ jobs:
       - run: node --check docs/lab.js && test -s docs/cats.jpg && test -s docs/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: docs
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - id: publish
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
   connect:
     needs: deploy
     runs-on: ubuntu-latest
