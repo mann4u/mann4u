@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="790" viewBox="0 0 500 790" font-family="DejaVu Sans Mono,monospace" fill="#4c4f69" font-size="15">
+<title>Mann · two cats and a terminal</title>
+<style>text{white-space:pre}@media(prefers-reduced-motion:no-preference){.cursor{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}.portrait{animation:reveal .8s ease-out}@keyframes reveal{from{opacity:.3}}}</style>
+<rect width="500" height="790" rx="16" fill="#eff1f5"/>
+<g transform="translate(80 -16) scale(.70)" class="portrait" font-size="4.54" xml:space="preserve">
+<text x="23" y="49" textLength="438" lengthAdjust="spacingAndGlyphs">....            x###xxxx+:     .:.+#+::.                           ..........:::::::::::++++++++++++++++++++++++++++++++++:::::::::::++++++++++++++++++++++x#x##</text>
+<text x="23" y="54.475" textLength="438" lengthAdjust="spacingAndGlyphs">:..........    :░░##xxxxxx+:      .+.                             .::::......:::::::::::+++++++++++++++++++++++++++::::::::::::::::::::+++++++++++++++++++xx####</text>
+<text x="23" y="59.95" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::::.....x▒░##xxxxxxxx+.    ::          .              ...........::::::::::::::+++++++++++++++++++++++:::::::::::::::::::::::::::+++++++++++++++++++xxxxx</text>
+<text x="23" y="65.425" textLength="438" lengthAdjust="spacingAndGlyphs">+++++++++++::::#▒░░#xxxxxxxxx+. ....       ....    .............::::::::::::::++++++++++++++++++++++++:::::::::::::::::::::::::::::::::+::+++++++++++++++++xxxx#</text>
+<text x="23" y="70.9" textLength="438" lengthAdjust="spacingAndGlyphs">+++++++++++++++#▒▒░##xxxxxx++xx+...         .       ..::::::::::::::+++++++++++++++++++++++++++++++++::::::::::::::::::::::::::::::::::+++++++++++++++++++xxxxxx</text>
+<text x="23" y="76.375" textLength="438" lengthAdjust="spacingAndGlyphs">:::::::::::::::#▒▒░###xxxxxxxxxx+.                    .:::++++++++++++++++++++++++++++++++++xx#░░░░#+::::::::::::::::::::::::::::::::::::+++:+++++++++++++xxxxxx</text>
+<text x="23" y="81.85" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::::::::+#▒▒░░##xxxxxxxxxxx+.                    :::++++++++++++++++++++++++++++++++#░▒▒▒▒▒▒▒▒░+::::.::::..::::::::::::::::::::::::::::+++++++++++++xxxxxx</text>
+<text x="23" y="87.32499999999999" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::::::#▓##▒░░░░#xxxxxxxxxxxxx:.                  .::::::++++++++++::+++++++++++:+x#▒▒▒▒▒▒▒▒▒▒▒▒#::::::::.:..::::::::::::::::::::::::::++++++++++++++xxxxxx</text>
+<text x="23" y="92.8" textLength="438" lengthAdjust="spacingAndGlyphs">:::::::::::░█▒+#▒▒▒░░░##xxxxxxxxxxxxx+.             ..::::::::::::++++++::+++++++++++#░▒▒▒▒▒▒▒▒▒▒▒▒▒▒░::::::..:...::::..::::::::::::::::::::::++++++++++++xxxxxx</text>
+<text x="23" y="98.275" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::::x▓▓+:#▒▒▒░░░░###xxxxxxxxx+xx+++::.....    ..:::::::::::::::+++::+:+++::+x░▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░▒░+.......:.....::.::::::::::::::::::::::::++::++:++++xxxxxx</text>
+<text x="23" y="103.75" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::::x▓▒:.x▒▒▒▒░░░░░###xxxxxxxx+xxxxxxxx##x+:::....::::::::::::::::::::::+x#░▒▒▒▒▒░░░▒▒▒▒▒▒▒▒░░▒░:.:.............::..:::::::::::::::::::::::::+++++++xxxxxx</text>
+<text x="23" y="109.225" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::::+▒▒  :▒▒▒▒▒▒░░░#####xxxxx#xx#xxxxx###xxxx##xx++xx+++++x+++++++::++x#░▒▒▒▒░░░░▒▒▒▒▒▒▒▒▒▒░░░▒░:................:::::::::::::::::::::::::::++::::++xxxxxx</text>
+<text x="23" y="114.69999999999999" textLength="438" lengthAdjust="spacingAndGlyphs">:::::::::::x▓x  #▒▒▒▒▒░░░░░###xxxx###x#x#xxxx░░xx░░▒░░######░░▒▒▒░░░#░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░▒░:.................:.::::::::::::::::::::::::++::+:++xxxxxx</text>
+<text x="23" y="120.175" textLength="438" lengthAdjust="spacingAndGlyphs">::::::::...:x▒▒xx░▒▒▒▒▒▒░░░░##xxxxxx#xx#░xxx#░▒░▒▒▓▒░░░░░░#░░▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒#:...................::::::::::::::::::::::x#x++::::+xxxxxx</text>
+<text x="23" y="125.64999999999999" textLength="438" lengthAdjust="spacingAndGlyphs">+:::::::::::.:#░x#░░░░░░░###xxxxxxxx##░#x+x#▒▒▒▒▒▓▓▒░▒▒░░░░▒▒▒▒▒▒▒▒▓▓▓▓▓▓▒▒▒▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░▒#....................::::::::::++::::::::x▒▓▒▒▒#x++++xxxxxx</text>
+<text x="23" y="131.125" textLength="438" lengthAdjust="spacingAndGlyphs">##############xx#░xx######x####░xxx#░░#x+x#▒▒▒▒▓▓▓▒▒▒▒▒##░░▒▓▓▓▒▒▒▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░▒▒x....................:::::::::░▓▒▒#x+:::+▓█▒▒▒▒▒#++++xxxxxx</text>
+<text x="23" y="136.6" textLength="438" lengthAdjust="spacingAndGlyphs">++++++++++++++++xxx#░##x###░░░░░░##░▒░xxxx░▒▒▒▒▓▓▒▒░▒▒▒░░░░▒▓▓▓▒▓▓▓▒▒▒▒▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░:......................::::::#▓▓▒▒░░x:::░▓▒▒▒▒▓▒#x+++xxxxxx</text>
+<text x="23" y="142.075" textLength="438" lengthAdjust="spacingAndGlyphs">+++++++++++:::::xx#########░░░░░░###░░xxxx#░▒▒▓▓▒▒▒▒▒▒▒▒░░▒▒▓▓▓▓▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒░:.......................:.::::▒▒▒▒░░░x:::#▓░░▒▓▒░#++++xxxxxx</text>
+<text x="23" y="147.55" textLength="438" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▒▒░###########░▒▒▓▓▒▒▒░###xx####░▒▒▒▒▒▒▒▒▒▒▒▒░▒▒▓▓▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒:........................::...:x+#▒░░░x++:+▒xx▒▓▒#+::++xxxxxx</text>
+<text x="23" y="153.02499999999998" textLength="438" lengthAdjust="spacingAndGlyphs">##░░░░░░▒▒▒▒░▒░####░░░░░##▒▓▓▓▓██▓▓▒#x++x###░▒▒▒▒▒▒▒▓▓▓▒▒▒▒▓▓▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒+....................::.....:x#xx░▒▒░▒▓▓▒░#xx##░#x+:::++xxxxxx</text>
+<text x="23" y="158.5" textLength="438" lengthAdjust="spacingAndGlyphs">             .x#░░░░░░░░▒▒▓▓▓██████▓▒x+++###▒▒▒▒▒▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▒▒▒▒▒▒░░░▒▒▓▒▓▒▒x............:#x+...:░▒▒░+:.:░▓▒▒▒#+++▒█▒░░▒▒x:::::::::+xxxxxxx</text>
+<text x="23" y="163.975" textLength="438" lengthAdjust="spacingAndGlyphs">            +░░░░░#░###░█▓##▒█████▓▓▓▒+xx##░▒▒▒▒▓▓▓▓▓▓▒▒▒▒▒▒▒▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒#++xxxxx#░▒░x:...........+▒▒░░+..░▓▒▒▒░+.x▓▒░▒▒▒x:x▓▓▒▓▓▒▒#+::::::::+xxxxxxx</text>
+<text x="23" y="169.45" textLength="438" lengthAdjust="spacingAndGlyphs">           +▒▒░#░░░▒▒░##▓█▓▒▒████▓▓▓█▒x###░▒▒▒▒▒▓▓▓▓▓▓▒▒▓▓▓██████████▓▓▒▒░▒▒▒▒▒▒▒▒▒x+x#░####xxxx:............#▒##░#:.░▒░▒▒░+.#▓▓▒░▒▒x:+▓▓▒▒▒▒░x::::::::+++x++x##</text>
+<text x="23" y="174.925" textLength="438" lengthAdjust="spacingAndGlyphs">          +░░#####░▒▒▒▒░░▒▓▓████▓▓▓▓▒###░░▒▒▒▓▒▓▓▓▓▓▓▒▒▓▓███████████████▓▒▒▒▒▒▒▒▒▒░+x##########x:............+░▒▒▒#:.+#░▒▒░x+x▒▓▒▒▒░xx#▒░░▒▒▒░░░#+:::++++xxx#░▒▒</text>
+<text x="23" y="180.39999999999998" textLength="438" lengthAdjust="spacingAndGlyphs">          x##xx###░░░▒▒▒▒▒▒░▒▒▒▒▒▒▒░##░░▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓█████▓████████▓▓█▓▓▒▒▒▒▒░░x+#░###xxxxxx#+:.........+░#░▒▒▒▒▒▒####▒▓▓▓▒░░░░#▒▓▓▓▒▒░###▒▓▒░#+++x###░░▒▒▒▓▓</text>
+<text x="23" y="185.875" textLength="438" lengthAdjust="spacingAndGlyphs">         :##xxx#░##░░░░▒▒▒▒▒▒▒░░░░#x##░▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓█████▓█████████▓▓▒▒▒▒▒▒▒▒▒xx#####x##xxxx+++::.....+▒▒▒▒x:x▒▒▒▒#..░▓░#▒▒x::x▓▓░░▒▒#::x░#xxxx#░░▒▒▒▒▒▒▒▒▒▒</text>
+<text x="23" y="191.35" textLength="438" lengthAdjust="spacingAndGlyphs">         +#xxxxx###░░░░░░░░▒▒▒░░####▒▒▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███████████▓▓▒▒▒▒▒▒▒▒▒▒▒xx#######x++xx+xxxx+....#▒▒▒▒x.#▒░▒▒░::▒▒xx░▒x::#▓▒##░▒#++xxxx#░░░▒▒▒▒▒▒▒▒▒▒▒▒</text>
+<text x="23" y="196.825" textLength="438" lengthAdjust="spacingAndGlyphs">        .x#xxxxxxx###░░░░░░#░░░░#░▒▒▓▓▓▓▓▓▓███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒░xx#####xxxxxx+xxxx#x+...:░▒▒▒+.:#░░▒#:.+░░#▒░+::+░##x##++x##░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒</text>
+<text x="23" y="202.29999999999998" textLength="438" lengthAdjust="spacingAndGlyphs">        .x#xx#############░░░░###░▒▓██▒▒▓▓▓█████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓▒+x####xxxxx++xxxxxx#x+::+x▒▒░+::x▒▒▒x:::x░▒░x::::+x#####░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒</text>
+<text x="23" y="207.77499999999998" textLength="438" lengthAdjust="spacingAndGlyphs">        .xxx##░▒▒░░###x##░░░░░######░▒▒▒▓▓▓█████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒+x░##xxxxx++xx+xxxxxx#xx▒▓▒▒▒▒░░▒▒▒▓▒▒▒▒▒▒▒░###░░░▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="213.25" textLength="438" lengthAdjust="spacingAndGlyphs">         +x##▒▒▒░###xx###░░░░░###xxxx░▒▓▓▓▓▓▒▒▒▒▒▒▒▒▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒+#░###xxx++xxx+xxx####░x#▒#xxxxxx░▒▓▓▒▒▒▒▒▒░▒▒▒▒▒▒▒▒▓▒▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="218.725" textLength="438" lengthAdjust="spacingAndGlyphs">:.       :xx#░░####xxx###░░░░#########░▒▒▒▒░░▒▒▒▒▒▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒+x####xx+xxxxxx###x###░░x+::::+xx#░▒░░░░▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="224.2" textLength="438" lengthAdjust="spacingAndGlyphs">..       :###░░####xxx###░░░###x######▒▒▒░▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒░+x###xxxx####x####x#░░##x++x#░▒▒▒▒▒▒▓▒▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="229.67499999999998" textLength="438" lengthAdjust="spacingAndGlyphs">         .#########xxxx#######xxxxx#░▒▒▓▒░#░░▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒░+##x#xxx########x######░#x+x▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="235.14999999999998" textLength="438" lengthAdjust="spacingAndGlyphs">         .x#xxxxxx##xxxx#######xx#░▒▒▒▒▒▒▒░#░░▒▒▒▒▒▒▓▓▒▒▓▓▓▒▒▒▒▓▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▒▒░+#xx#x#####x#xx#######░░░#x+x#▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="240.625" textLength="438" lengthAdjust="spacingAndGlyphs">          :x#########xx+++xx###░░░░░░##░▒▒▒▒▒░░░▒▒▒▒▒▒▒▓▒▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▒▒░+#x#####░##xx+x##xx##░##░#xxxxx▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="246.1" textLength="438" lengthAdjust="spacingAndGlyphs">           .+########xx++:+++x###xxx###░░▒▒▒▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░▒▒▒▒▒▒▒▒▓▓▓▓▒▒xx#x#######x+x+xxxxxx##xx#░#x+x++#▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="251.575" textLength="438" lengthAdjust="spacingAndGlyphs"> .++:        :+x#####x+++:::::+++++xxx#░░░▒▒▒▒▒▒▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▒▒▒░x+xxxxxx+x+x++++xxxxxxxx##░##xx++:x▒▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓▓▓███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="257.04999999999995" textLength="438" lengthAdjust="spacingAndGlyphs">::░▒#:.++:::+++xxxxxxxxx++:::::::+++xx##░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░▒▒▒▒▒▒▒▒▒▒▒░░░xx+++xx+x+++++++++xxxxxx##xxxx░##x:::#▒▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████▓▓███▓▓▓▓▓▓▓</text>
+<text x="23" y="262.525" textLength="438" lengthAdjust="spacingAndGlyphs">::x#░#::+++++++++++xxxxxx+++:::::::++x####░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░▒▒░###xxxxxxx+xxxxxxxx+++++++xx+++x#xxxx#░##x++::++xx░░#░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓█████████▓▓▓▓▓▓▓</text>
+<text x="23" y="268" textLength="438" lengthAdjust="spacingAndGlyphs">:+++++++++++++++++++xxxxxxx++::::+:++xxxxx#░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░##xxx++xxxxx##xxxxxx+xx+xx++++++++++++x++##xx++++::::::::::::+#▒▒▒▒▓▓▓▓▓█▓▓▓▓▓▓▓████████▓▓▓▓▓</text>
+<text x="23" y="273.475" textLength="438" lengthAdjust="spacingAndGlyphs">+++++++++++++++++++++xxxxxx+++::::::++xxxx##░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░x++++x+x++x############xxxxxx+++++++++++++++++++++++++++:::::::::+x#▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓</text>
+<text x="23" y="278.95" textLength="438" lengthAdjust="spacingAndGlyphs">++++++++++++++++++++++++xxxxx++++::::++xxxx##░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░#+++++++++++++##░##░░░░░░░####xx+++++++++++++++++xxxxxxxxx+++++:::::::x░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓</text>
+<text x="23" y="284.42499999999995" textLength="438" lengthAdjust="spacingAndGlyphs">++++::+++++++++++++++++++xxxxxxxx+++:++++xxx###░░░░▒▒▒▒▒▒▒▒▒░#+xxxx++++++++++x#░xx+x░▒▒▒░░░#xxxxx+++++++++++++x###░#####xxx+++++++:::::x#░▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="289.9" textLength="438" lengthAdjust="spacingAndGlyphs">+++++##++++++++++++++++++xxxxx##xxxxxxxxxx##░#x##░░░░▒▒▒▒▒░#++xxxxxx+++++::++xxxx++:+x#░▒░░░#########xxxxxxx#░░▒▒▒▒░░###xxxx+++++++::::::::+#▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="295.375" textLength="438" lengthAdjust="spacingAndGlyphs">++++x▒▒░x++++++++++++xxxxxxxxx#xxxxxx##░░░░░░#xxx###░░▒▒░░#xxxxx++xx+++++:::+xxx++++++x#░░▒▒▒▒░░░#░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░##xxx++xxxx+++++:::::::+x#▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="23" y="300.85" textLength="438" lengthAdjust="spacingAndGlyphs">+++++#▓▓▓▒+++++++++xxx########xx#xxxxxx#░#########░░░░░░#xxxxxx+++++++++++:++++x+++++x##░░▒▒▒▒▒░▒▒▒▓▓███████▓█▓▒▒░░######xxx++++xxx++++:::::::+++x#░▒▒▒▒▒▒▓▓▓▓▓▓</text>
+<text x="23" y="306.325" textLength="438" lengthAdjust="spacingAndGlyphs">+++++x▒▓▓▓+:.    ..xx#░░#############xxxxxxx+xxxxxxx###xxxxxxxxx++++++++++++++++++++x##░░░▒▒▒▒▒▒▒▓███████▓▓▓▒▓▓█▓▒░░░░░░##xx++++++++++++::::::::..::+++++#░▒▒▒▒▒</text>
+<text x="23" y="311.79999999999995" textLength="438" lengthAdjust="spacingAndGlyphs">++++++#▒▓▓#..  ....+x##░#####################xxxx++++xxxxxxxxxxxxxx+++:++++++++++++xx##░░░░▒▒▒▒▓▓████████████▓▒██▓▒░░░▒░░##xxx+++++++++:::::::::.......:::+x++x#</text>
+<text x="23" y="317.275" textLength="438" lengthAdjust="spacingAndGlyphs">x+++++x▒▓█▓░xxxxx####x░░###########################xxxxxxxxxxxxxxxxxx++:+++++x+++++x##░░░░░▒▒▒▒▓███▓███████████▓█▓▒░░░░░░###xx++++++++++:::::::::::::.....::::++</text>
+<text x="23" y="322.75" textLength="438" lengthAdjust="spacingAndGlyphs">xxxxxxx░▓▓█▒x#░▒▒▒▒▒░x#░░░#############x#############xxxxxxxxxxxx++++++++++++xxx+++x##░░░▒░▒▒▒▒▓███▒▓▓▓██████████▓░░░░░░░###x+++++++xx+++::::::::::::::....:::::</text>
+<text x="23" y="328.22499999999997" textLength="438" lengthAdjust="spacingAndGlyphs">#xxxxxx░▒▓█▓+..::+xxxx+x░░░#####x###xx##############xxxxxxxxxxxxx++++++++::++++xxxxxx#░░░▒▒▒░▒▒▓███▓█▓██████████▒░#########xx++++++xxxx++++++::++++:::::.....:::</text>
+<text x="23" y="333.7" textLength="438" lengthAdjust="spacingAndGlyphs">##xxxxx▒▓▓▓█▓░+. :+++:..x#░####xxxxx###############xxxxxxxxxxxxxxx++++++++++++++xxxxx##░░░▒▒▒▒▒▒▓█████████████▓░###xx####xxx+++++++xxxxxxxx++++++++::::::::.....</text>
+<text x="23" y="339.17499999999995" textLength="438" lengthAdjust="spacingAndGlyphs">#######▒█▓▓██▓▒. .:.    .+#░░##xxx###############xxxxxxxxxxxxxxxxxx+++++++++::++++xxxx##░░░░░░░▒▒▓▓███████▓▓▒░#xxxxxxxxxx+++++++++xx######xxxxx+++++:::::::.....</text>
+<text x="23" y="344.65" textLength="438" lengthAdjust="spacingAndGlyphs">#######░▓█▓███▒x:..       .x###############░░░░###xxxxxxxxxxxxxxx###xxxxx++++:::::++xxx##░░░░░░░▒▒▓▓▓▓▒▒▒░#xxxxxxxxxxxx+xxxxx++++x########xxxx+++++++:::::......</text>
+<text x="23" y="350.125" textLength="438" lengthAdjust="spacingAndGlyphs">########▓█▓▓████▓░░x:       :##░########░░░░░░░###xxxxxxx+xxxxxxx####xxx++++++:::::::+xxx#######░░▒▒▒▒▒░░#xxxxxxxxxxxxxx##xxxxxx######xxx++xx+++++++++::::......</text>
+<text x="23" y="355.59999999999997" textLength="438" lengthAdjust="spacingAndGlyphs">########▒█▓▓████▒#░▓▓░+.     #░xx####░░░░░░░░░##xxxxxxxxxxxxxxxxxx#####x+++++++::::.::++xxxxx######░░░░░###xxxxxxxxxxx#xxxxx#####xxxx+xxx####xxxx++++::::::.....</text>
+<text x="23" y="361.075" textLength="438" lengthAdjust="spacingAndGlyphs">########░▓██▓███▓▒░▒██▓▓x:++++##xxx░▒▒▒▒▒▒░░░#xxxxxxxxxxxxxxxxxx#░▒▓▓▓▓▓▒▒░x+++::::...::++xx######░░░░░░░░░###########xx####x++++x###░░####xxxxxx++++::::::.....</text>
+<text x="23" y="366.54999999999995" textLength="438" lengthAdjust="spacingAndGlyphs">░░░░░░░░▒▓▓▓▒▓███▓▓▓██████▓▓▒▒░x++##░░▒▒▒▒░░x+xx##xxxxxxxxxxxx#▒▓▓█████████▓▒#+::::....::++xx#####░░░░░░░░░░##░░###xxxxxxxx++x###░#░░########xxxxx++++:::::.....</text>
+<text x="23" y="372.025" textLength="438" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓███▓▒▒▓███▓▓███████▓▒░x++x#x####░░░░x+xx##xxxxxxxx++xx░▒▓████████▓▓▓▓██▒#x+:...::++++xxx##░░▒▒▒▒▒▒░░░░░░#####xx+::++xxx##░░░░░░####xxxxxx+++++++:::::::::</text>
+<text x="23" y="377.5" textLength="438" lengthAdjust="spacingAndGlyphs">▓▓▓▓▒▒▓███▓▒░░▒▓█▓▓▓█████▓▒x+xxx░#++x+x###xxx######xxxx+++xx░▒▓█▓▓▓███████▓▓▓██▓##x:..:::++xx##░▒▒▒▒▒▒▓▓▒░░#░#░░░░░░#xxx+++xxx####x#######x#xxxxx++++++:::::::::</text>
+<text x="23" y="382.97499999999997" textLength="438" lengthAdjust="spacingAndGlyphs">▒▒▓▓▒▒▓▓▓▓▓▓▒░░▓██▓████▓▓#++xxx#░░x++++xxxxx#░░###xxxxxxx+x#░▒█▓▒░#▓██████▓▓▓▓█▒░░x:::::+++x#░▒▒▓▓▒▓▓▓▓▒░░##░░░░░░#####xx+++xx###############xxxxxx++++++++++:::</text>
+<text x="23" y="388.45" textLength="438" lengthAdjust="spacingAndGlyphs">++x##░▒▒▓▓▓██▒▒▓███▓██▓▓░xxxxx#░░▒▒x+++xx##x#░░###xxxxxxxxx#░▒▓▓▓▓▒█▓█████▓▓▓▓▒#░#::::::+xx░░░▒▒▒▒▒▓█▓▒░░░░░░░░░#░░░░#xxx+xx####░░░░#########xxxx+++++++++++++::</text>
+<text x="23" y="393.92499999999995" textLength="438" lengthAdjust="spacingAndGlyphs">.  ....:#▓▓██▓█████▓▓█▓░+xxx##░▒▒▒▒#+++x#xxx+xxx#xxx+++xxxx#░▒▒▓▓▓▓▓██████▓▓▓#+++:..::::+x#░▒▓▓▒▒▒▒▒▓▓▒░░░░░###░░░░░####xx##░░░▒▒░░░░░░#####xxxxxxxxxx+++++++++:</text>
+<text x="23" y="399.4" textLength="438" lengthAdjust="spacingAndGlyphs">#xxxxxxx#▒███▓▓█████▓█▒+xxxx#░▒▒▒▓▓▒x++xxxxx+++xxx+++++xx###x#▒▓▓▓▓▓▓▓▓▓▓█▓▒x::::......:x#░▒▒▒▓▒▒▒▒▓▓▓▒###░░░░░░░░#######░░░░░░▒▒▒░░░░░░░░#####xxxxxxxxx+++++++:</text>
+<text x="23" y="404.875" textLength="438" lengthAdjust="spacingAndGlyphs">####xxxx#▒███▓▓██▓▓▓▓░+xxxx#░▒▒▒▒▓▓▓░xxxxxxxx++++++++++xx#x+++x░▒▓▓▓██▓▓▓▒#+::::..:...::+++xxx#░▒▒▒▓▓▒▒░░░░░░░░░░░░░░####░░░░░▒▒░░░▒▒▒▒░░░░#######xxxxxxxxx+++++</text>
+<text x="23" y="410.34999999999997" textLength="438" lengthAdjust="spacingAndGlyphs">####xxxx#▒▓██████▓▓▒#xxxxx#░▒▒▒▒▓▓▓▓▒###x####x+++++++++xx+++++++x##░░░##x++:::::......::::::+x###░▒▒▓▓▒▒▒▒▒▒░░░░▒░░░░░░░░░░░░░░░░▒▒▒▒▒▒░░░░░########xxxxxxxx++++</text>
+<text x="23" y="415.825" textLength="438" lengthAdjust="spacingAndGlyphs">#####xxx#▒▓█████▓▓▒#xxxxx#░▒▒▒▒▓▓▓▓█▓░xxx####xx++++++++x+++xxxxxxxxxxxxxx+::::::::::::::::+++xxx#░░▒▒▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░▒▒▒▒▒░░░░░##########xxxxxxxx++</text>
+<text x="23" y="421.29999999999995" textLength="438" lengthAdjust="spacingAndGlyphs">#######x#▒▓▓████▓▒#xxxx##░░▒▓▓█▓▒▓▓▒▒░########x++++++++++++xx#########xx++::::::::::::::++++xxx#░░▒▒▒▓▓▓▓▓▓▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░▒▒▒░░░░░░░#######x#xxxxxxxxx+</text>
+<text x="23" y="426.775" textLength="438" lengthAdjust="spacingAndGlyphs">#######x#▒▓▓████▓░xxxx#░░▒▒▓▓▓▒######░░░######x+:+:++++++++xxxxx####xxx+++:::::::::::+++++++x##░░░▒▒▒▓▒▒▒▒▒▒▒▒▒▒░░░░#░#░░░░░░░░▒▒░░▒░░░░░░░░░#########x#xxxxxxxx</text>
+<text x="23" y="432.25" textLength="438" lengthAdjust="spacingAndGlyphs">#######x#▒▓▓▓▓██▒#xx###▒▒▒▒░x+:+x#░░░▒▒░░#####++::+++++++++++xxxxxxxxxx+++:::::::::+++::++xxx###░░░▒▒▒▒▒▒▒▒▒▒░░░░░░░░###░░░░░░▒▒▒▒░▒▒▒░░░░░░░#############xxxxxx</text>
+<text x="23" y="437.72499999999997" textLength="438" lengthAdjust="spacingAndGlyphs">#########░▓▓▓██▓xx###░░#xx++xx##░░▒▒▒▒▒▒▒▒░░#xx:::::+++++::+++xxxxxxxx+x++++::::::::::++xxx+xx##░░▒▒▒▒▒▒░░░░░░░###░░░░#░░░░░▒▒▒▒▒▒▒▒░░░░░░░################xxxxx</text>
+<text x="23" y="443.2" textLength="438" lengthAdjust="spacingAndGlyphs">#########░▒▒▒▒▒░xx####xxx#####░▒▒▒▒▒▒▒▒▒▒▒▒▒░#x+:::::++++:::::++++++++++++++++:::::::++++++xx###░▒▒▒░░░░###░░░#######░░░░░▒▒▒▒▒▒░░░░░░######################xxxx</text>
+<text x="23" y="448.67499999999995" textLength="438" lengthAdjust="spacingAndGlyphs">▒▒##########x#░▒▒▒▒░xx##░░░░▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓██▓▓░+:::::::::::::+:+++++++++++++++:::::+:++++xxxx##░░#####xxxx########░░░░░▒▒▒▒▒▒░░##############x#############xxxx</text>
+<text x="23" y="454.15" textLength="438" lengthAdjust="spacingAndGlyphs">▓▓▒########░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█████▒x+:::::::::::::::::::+++++++++:::::::::+++++xxxxxxxxxxxx+xxx#######░░░▒▒▒░#####xxx#x########xx####░░######xxxxxx</text>
+<text x="23" y="459.625" textLength="438" lengthAdjust="spacingAndGlyphs">▓▓░xx##░░▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓▓▓▓▓▓██▓▓▓▓▒▒#+::::::::::::::::::+++++:::::::::::::++++++++++++++++++++xx#####░░░░░░#xx#xxxxxx#######x#################xxxxx</text>
+<text x="23" y="465.09999999999997" textLength="438" lengthAdjust="spacingAndGlyphs">▓░xx#░░░▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▓▓▓▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▒▒▒▒▒▒#x:::.:.:::::::::::++:::::::::+::::::::::::+:::++++++++++xxx####░##xxxxxxxxxxxx#############x####xx###########</text>
+<text x="23" y="470.575" textLength="438" lengthAdjust="spacingAndGlyphs">xxx##░▒▓▓▓▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒x:.......:::::::::::++++++++++:::::::::++++++xxxxxxx+xxxxxxxxxx#xxxxxxxxx##########xxxxxxxxx#xxxx###########</text>
+<text x="23" y="476.04999999999995" textLength="438" lengthAdjust="spacingAndGlyphs">xxx#▒▒▓▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒#+:.........::::::++++++++++++++++::::::::::+++++xx+++++++++xxxxxxxxxxxx#####xxxxx++++xxxxxxxxxxx###########</text>
+<text x="23" y="481.525" textLength="438" lengthAdjust="spacingAndGlyphs">++x░▒▓░#░▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒#:.........::::::::++:+++++::::::::...::::::::::::::+++++xxx#xxxxxxxxxxxxxx++++++++xxxxxxxxxxxx############</text>
+</g>
+<g transform="translate(-472 287)"><text x="494" y="59" fill="#167241" font-weight="bold" font-size="19">mann4u@github</text>
+<text x="494" y="78" fill="#8839ef" >Role</text>
+<path d="M539.8 74H776.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="78" fill="#1e66f5" text-anchor="end">AI Agent Developer</text>
+<text x="494" y="97" fill="#8839ef" >Uptime</text>
+<path d="M558.2 93H896" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="97" fill="#1e66f5" text-anchor="end">7y 2m</text>
+<text x="494" y="116" fill="#8839ef" >Off duty</text>
+<path d="M576.6 112H712" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="116" fill="#1e66f5" text-anchor="end">Football, Hiking, Fitness</text>
+<text x="494" y="142" fill="#167241" font-weight="bold">~/tech-stack</text>
+<text x="494" y="161" fill="#8839ef" >Languages</text>
+<path d="M585.8 157H730.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="161" fill="#1e66f5" text-anchor="end">Python, C++, JavaScript</text>
+<text x="494" y="180" fill="#8839ef" >Frameworks</text>
+<path d="M595 176H721.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="180" fill="#1e66f5" text-anchor="end">vLLM, FastAPI, LangGraph</text>
+<text x="494" y="199" fill="#8839ef" >Tools</text>
+<path d="M549 195H813.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="199" fill="#1e66f5" text-anchor="end">Pi, Herdr, Zed</text>
+<text x="494" y="225" fill="#167241" font-weight="bold">~/what-i-do</text>
+<text x="494" y="244" fill="#8839ef" >Build</text>
+<path d="M549 240H647.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="244" fill="#1e66f5" text-anchor="end">Desktop assistants and CLI tools</text>
+<text x="494" y="264" fill="#8839ef" >Evaluate</text>
+<path d="M576.6 260H684.4000000000001" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="264" fill="#1e66f5" text-anchor="end">Tool selection and arguments</text>
+<text x="494" y="283" fill="#8839ef" >Debug</text>
+<path d="M549 279H675.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="283" fill="#1e66f5" text-anchor="end">Stalls in streaming responses</text>
+<text x="494" y="309" fill="#167241" font-weight="bold">~/featured-projects</text>
+<text x="494" y="328" fill="#8839ef" >desklet</text>
+<path d="M567.4 324H693.6" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="328" fill="#1e66f5" text-anchor="end">Ask AI from any Windows app</text>
+<text x="494" y="347" fill="#8839ef" >toolcall-lab</text>
+<path d="M613.4 343H702.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="347" fill="#1e66f5" text-anchor="end">Test first-turn tool calls</text>
+<text x="494" y="366" fill="#8839ef" >sse-inspector</text>
+<path d="M622.6 362H675.2" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="366" fill="#1e66f5" text-anchor="end">Record and replay SSE streams</text>
+<text x="494" y="392" fill="#167241" font-weight="bold">~/github</text>
+<text x="494" y="411" fill="#8839ef" >Public repos</text>
+<path d="M613.4 407H748.8" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="411" fill="#1e66f5" text-anchor="end">6 non-forks / 4 forks</text>
+<text x="494" y="430" fill="#8839ef" >Project commits</text>
+<path d="M641 426H914.4" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="430" fill="#1e66f5" text-anchor="end">159</text>
+<text x="494" y="449" fill="#8839ef" >Project lines</text>
+<path d="M622.6 445H804" stroke="#9399b2" stroke-dasharray="2 5"/><text x="951" y="449" fill="#1e66f5" text-anchor="end"><tspan fill="#167241">+34,684</tspan> / <tspan fill="#c02648">−264</tspan></text>
+<text x="494" y="480" fill="#167241" >$ </text>
+<rect class="cursor" x="515" y="465" width="10" height="18" fill="#167241"/><rect x="751" y="463" width="25" height="19" fill="#9399b2"/><rect x="776" y="463" width="25" height="19" fill="#8839ef"/><rect x="801" y="463" width="25" height="19" fill="#fab387"/><rect x="826" y="463" width="25" height="19" fill="#e5c07b"/><rect x="851" y="463" width="25" height="19" fill="#167241"/><rect x="876" y="463" width="25" height="19" fill="#1e66f5"/><rect x="901" y="463" width="25" height="19" fill="#b4befe"/><rect x="926" y="463" width="25" height="19" fill="#4c4f69"/></g></svg>
