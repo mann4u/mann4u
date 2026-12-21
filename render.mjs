@@ -52,14 +52,20 @@ for(const [index,raw] of readFileSync('profile.txt','utf8').split(/\r?\n/).entri
  for(const c of v){if(width(part+c)>limit)append();part+=c}
  append()
 }
-const height=Math.max(530,bottom+62)
-for(const dark of [true,false]){
+// Fit the text between the portrait's top edge and terminal footer.
+const gap=Math.min(10,Math.max(0,(390-(bottom-33))/Math.max(1,rows.length)))
+const used=bottom-33+gap*rows.length
+const top=59+Math.max(0,(390-used)/2)
+rows.forEach((row,i)=>{row.y=Math.round(top+row.y-33+gap*(i+1))})
+const height=Math.max(530,140+Math.ceil(used))
+for(const dark of [true,false]) for(const mobile of [false,true]){
+ const W=mobile?500:985,H=mobile?height+260:height
  const [bg,ink,key,val,sub,green]=dark?['#1e1e2e','#cdd6f4','#f5c2e7','#89b4fa','#737895','#a6e3a1']:['#eff1f5','#4c4f69','#8839ef','#1e66f5','#9399b2','#167241']
- let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="985" height="${height}" viewBox="0 0 985 ${height}" font-family="DejaVu Sans Mono,monospace" fill="${ink}" font-size="15">
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="DejaVu Sans Mono,monospace" fill="${ink}" font-size="15">
 <title>Mann · two cats and a terminal</title>
 <style>text{white-space:pre}@media(prefers-reduced-motion:no-preference){.cursor{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}.portrait{animation:reveal .8s ease-out}@keyframes reveal{from{opacity:.3}}}</style>
-<rect width="985" height="${height}" rx="16" fill="${bg}"/>
-<g class="portrait" font-size="4.54" xml:space="preserve">\n`
+<rect width="${W}" height="${H}" rx="16" fill="${bg}"/>
+<g transform="${mobile?'translate(80 -16) scale(.70)':'translate(0 '+((height-530)/2)+')'}" class="portrait" font-size="4.54" xml:space="preserve">\n`
  const ramp=' .:+x#░▒▒▓▓█'
  for(let i=0;i<80;i++){
  let line=''
@@ -68,7 +74,8 @@ for(const dark of [true,false]){
  }
  svg+='</g>\n'
  function label(x,y,s,c=ink,extra=''){svg+=`<text x="${x}" y="${y}" fill="${c}" ${extra}>${s}</text>\n`}
- label(494,30,'mann4u@github',green,'font-weight="bold" font-size="19"')
+ if(mobile)svg+='<g transform="translate(-472 287)">'
+ label(494,top,'mann4u@github',green,'font-weight="bold" font-size="19"')
  for(const {section,key:k,v,lines,y} of rows){
    if(section){
      label(494,y,'~/'+esc(section),green,'font-weight="bold"'+(width(section)>46?' textLength="450" lengthAdjust="spacingAndGlyphs"':''))
@@ -80,8 +87,9 @@ for(const dark of [true,false]){
    const markup=lines?`<tspan fill="${green}">${plus}</tspan> / <tspan fill="${dark?'#f38ba8':'#c02648'}">${minus}</tspan>`:esc(v)
    label(951,y,markup,val,'text-anchor="end"')
  }
- label(494,height-22,'$ ',green)
- svg+='<rect class="cursor" x="515" y="'+(height-37)+'" width="10" height="18" fill="'+green+'"/>'
- ;[sub,key,'#fab387','#e5c07b',green,val,'#b4befe',ink].forEach((c,i)=>svg+=`<rect x="${751+i*25}" y="${height-39}" width="25" height="19" fill="${c}"/>`)
- writeFileSync(dark?'dark.svg':'light.svg',svg+'</svg>\n')
+ label(494,height-50,'$ ',green)
+ svg+='<rect class="cursor" x="515" y="'+(height-65)+'" width="10" height="18" fill="'+green+'"/>'
+ ;[sub,key,'#fab387','#e5c07b',green,val,'#b4befe',ink].forEach((c,i)=>svg+=`<rect x="${751+i*25}" y="${height-67}" width="25" height="19" fill="${c}"/>`)
+ if(mobile)svg+='</g>'
+ writeFileSync((mobile?'mobile-':'')+(dark?'dark.svg':'light.svg'),svg+'</svg>\n')
 }
