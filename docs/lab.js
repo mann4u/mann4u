@@ -1,11 +1,11 @@
-const $=id=>document.getElementById(id),c=$('screen'),ctx=c.getContext('2d'), layer=()=>document.createElement('canvas'), art=layer(), grid=layer(), mask=layer(), base=layer(),N=c.width,bg='#1e1e2e'
-for(const x of [art,mask,base])x.width=x.height=N
+const $=id=>document.getElementById(id),c=$('screen'),ctx=c.getContext('2d'), layer=()=>document.createElement('canvas'), art=layer(), grid=layer(), grayGrid=layer(), mask=layer(), reveal=layer(), original=layer(), gray=layer(), base=layer(),N=c.width,bg='#1e1e2e'
+for(const x of [art,mask,reveal,original,gray,base])x.width=x.height=N
 let img,w,h,x0,y0,cols,rows,chars,pix,lum,colors,raf,t=0,start,drag=false,pt,blink=false,cats=true,seq=0
 let revealScores,columnScores
-let lastPoint,blinkTimer,loading=false,buildFrame=0,activePointer=null,audio
+let lastPoint,blinkTimer,hasPaint=false,loading=false,buildFrame=0,activePointer=null,audio
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
-const exportIds=['png','svg','txt','md'], controlIds=['timeline','play','again','finish','reset','clear','m','cols','contrast','brightness','gamma','set','color','effect','invert',...exportIds]
-function updateControls(){for(const id of controlIds)$(id).disabled=!img||loading}
+const exportIds=['png','svg','txt','md'], controlIds=['timeline','play','reset','clear','m','cols','contrast','brightness','gamma','set','color','effect','invert',...exportIds]
+function updateControls(){for(const id of controlIds)$(id).disabled=!img||loading;$('clear').disabled=!img||loading||!hasPaint}
 function status(message){$('hint').textContent=message}
 const opts=[['cols','列数',20,300,160],['contrast','对比度',0,200,100],['brightness','亮度',0,200,100],['gamma','Gamma',1,30,20]]
 for(const [id,name,min,max,v] of opts){
@@ -19,14 +19,30 @@ function geometry(width,height,requested){
  const rows=Math.max(1,Math.min(600,Math.floor(60000/cols),Math.round(cols/ratio/2)))
  return {w,h,x0:(N-w)/2,y0:(N-h)/2,cols,rows}
 }
-function build(){
+// Render real grayscale pixels instead of relying on CanvasRenderingContext2D.filter,
+ // which is not supported consistently across browsers.
+function grayscale(data){
+ for(let i=0;i<data.length;i+=4){const l=Math.round(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722);data[i]=data[i+1]=data[i+2]=l}
+ return data
+}
+function prepareSource(){
+ const o=original.getContext('2d'),g=gray.getContext('2d',{willReadFrequently:true})
+ o.fillStyle=bg;o.fillRect(0,0,N,N);o.drawImage(img,x0,y0,w,h)
+ g.drawImage(original,0,0)
+ const left=Math.floor(x0),top=Math.floor(y0),right=Math.ceil(x0+w),bottom=Math.ceil(y0+h)
+ const pixels=g.getImageData(left,top,right-left,bottom-top)
+ grayscale(pixels.data);g.putImageData(pixels,left,top)
+}
+function build(newSource=false){
  if(!img)return
  ;({w,h,x0,y0,cols,rows}=geometry(img.naturalWidth||img.width,img.naturalHeight||img.height,value('cols')))
  for(const [k] of opts)$(k+'Out').value=k==='gamma'?(value(k)/10).toFixed(1):(k==='cols'&&cols!==value(k)?value(k)+' → '+cols:value(k))+(k==='cols'?'':'%')
- grid.width=cols;grid.height=rows
+ if(newSource)prepareSource()
+ grid.width=grayGrid.width=cols;grid.height=grayGrid.height=rows
  const g=grid.getContext('2d',{willReadFrequently:true}),a=art.getContext('2d')
  g.fillStyle=bg;g.fillRect(0,0,cols,rows);g.imageSmoothingQuality='high';g.drawImage(img,0,0,cols,rows)
  pix=g.getImageData(0,0,cols,rows).data
+ const grayPixels=g.getImageData(0,0,cols,rows);grayscale(grayPixels.data);grayGrid.getContext('2d').putImageData(grayPixels,0,0)
  a.fillStyle=bg;a.fillRect(0,0,N,N);a.font=fontSize()+'px monospace';a.textBaseline='middle'
  const ramp=[' .:+x#░▒▒▓▓█',' .:-=+*#%@',' ⠁⠃⠇⡇⣇⣧⣷⣿'][$('set').selectedIndex],mode=$('color').selectedIndex
  const con=value('contrast')/100,bright=value('brightness')/100,pow=10/value('gamma'),inv=$('invert').checked
@@ -45,9 +61,9 @@ function build(){
  clearMask()
 }
 function fontSize(){return Math.min(w/cols*1.66,h/rows*.96)}
-function clearMask(){mask.getContext('2d').clearRect(0,0,N,N);pt=null;drag=false;lastPoint=null;activePointer=null}
+function clearMask(){mask.getContext('2d').clearRect(0,0,N,N);reveal.getContext('2d').clearRect(0,0,N,N);hasPaint=false;pt=null;drag=false;lastPoint=null;activePointer=null;updateControls()}
 function cancelBuild(){if(buildFrame)cancelAnimationFrame(buildFrame);buildFrame=0}
-function flushBuild(){if(buildFrame){cancelBuild();build();finish()}}
+function flushBuild(){if(buildFrame){cancelBuild();build();draw()}}
 function draw(){
  if(!img)return
  $('timeline').value=Math.round(t)
@@ -57,8 +73,11 @@ function draw(){
  b.fillStyle=bg;b.fillRect(0,0,N,N)
  if(step===4)b.drawImage(art,0,0)
  else{
- b.save();b.filter='grayscale('+Math.min(1,Math.max(0,(t-1200)/1200))+')'
- b.imageSmoothingEnabled=step<2;b.drawImage(step<2?img:grid,x0,y0,w,h);b.restore()
+ b.save();b.imageSmoothingEnabled=step<2
+ if(step===0)b.drawImage(original,0,0)
+ else if(step===1)b.drawImage(gray,0,0)
+ else b.drawImage(grayGrid,x0,y0,w,h)
+ b.restore()
  if(step===3){
  const p=(t-4000)/4000,mode=$('effect').selectedIndex
  b.save();b.beginPath()
@@ -74,39 +93,37 @@ function draw(){
  paint()
 }
 function paint(){
- ctx.drawImage(base,0,0);ctx.drawImage(mask,0,0)
- if(pt&&t===8000){
- ctx.save();ctx.beginPath();ctx.arc(...pt,125,0,7);ctx.clip();ctx.fillStyle=bg;ctx.fillRect(x0,y0,w,h);ctx.drawImage(img,x0,y0,w,h);ctx.strokeStyle='#acf1cb';ctx.lineWidth=5;ctx.stroke();ctx.restore()
+ ctx.drawImage(base,0,0);if(t===8000&&hasPaint)ctx.drawImage(reveal,0,0)
+ if(pt&&t===8000&&!drag){
+ ctx.save();ctx.beginPath();ctx.arc(...pt,125,0,7);ctx.clip();ctx.drawImage(original,0,0);ctx.restore()
  }
  if(blink&&cats)for(const [x,y] of [[.19,.28],[.4,.306],[.44,.774],[.655,.62]]){
  ctx.fillStyle=bg;ctx.beginPath();ctx.ellipse(x*N,y*N,79,58,0,0,7);ctx.fill();ctx.strokeStyle='#acf1cb';ctx.lineWidth=7;ctx.beginPath();ctx.arc(x*N,y*N-66,90,.8,2.34);ctx.stroke()
  }
 }
-function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=t>=8000?'▶ 重播':'▶ 继续'}
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=t===0?'▶ 开始':t>=8000?'↻ 重播':'▶ 继续'}
 function play(){if(!img||loading)return;flushBuild();stop();clearMask();if(t>=8000)t=0;start=performance.now()-t;$('play').textContent='Ⅱ 暂停'
  let last=-Infinity
  function tick(now){t=Math.max(0,Math.min(now-start,8000));if(now-last>=32||t===8000){draw();last=now}if(t<8000)raf=requestAnimationFrame(tick);else stop()}
  raf=requestAnimationFrame(tick)}
-function finish(){t=8000;stop();draw()}
+function resetOriginal(){t=0;stop();clearMask();draw()}
 $('timeline').oninput=()=>{const target=value('timeline');flushBuild();t=target;stop();clearMask();draw()}
 $('play').onclick=()=>raf?stop():play()
-$('again').onclick=()=>{flushBuild();t=0;play()}
-$('finish').onclick=()=>{flushBuild();clearMask();finish()}
 document.querySelector('aside').oninput=e=>{
  if(!img||loading)return
- if(e.target.id==='effect'){flushBuild();if(reducedMotion())finish();else{t=4000;play()}return}
- stop();cancelBuild()
+ if(e.target.id==='effect'){draw();return}
+ cancelBuild()
  // Coalesce rapid slider events to one rebuild per animation frame.
- buildFrame=requestAnimationFrame(()=>{buildFrame=0;build();finish()})
+ buildFrame=requestAnimationFrame(()=>{buildFrame=0;build();draw()})
 }
-$('reset').onclick=()=>{cancelBuild();for(const [id,,, ,v] of opts)$(id).value=v;document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);$('invert').checked=false;build();finish()}
+$('reset').onclick=()=>{cancelBuild();for(const [id,,, ,v] of opts)$(id).value=v;document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);$('invert').checked=false;build();resetOriginal();status('')}
 function load(file){
  const id=++seq
  flushBuild()
  if(file&&(file.size>25*1024*1024||(file.type&&!file.type.startsWith('image/')))){
    loading=false;updateControls();status('请选择 25 MB 以内的图片文件。');return
  }
- loading=true;updateControls();status('正在读取图片…')
+ stop();loading=true;updateControls();status('正在读取图片…')
  const p=new Image(),url=file?URL.createObjectURL(file):'cats.jpg'
  function release(){if(file)URL.revokeObjectURL(url)}
  function fail(message){if(id!==seq)return;loading=false;updateControls();status(message)}
@@ -114,13 +131,12 @@ function load(file){
    release();if(id!==seq)return
    if(!p.naturalWidth||!p.naturalHeight||p.naturalWidth*p.naturalHeight>40_000_000){fail('图片尺寸过大或无效，请缩小后重试（最多 4000 万像素）。');return}
    stop();cancelBuild();img=p;cats=!file;blink=false;clearTimeout(blinkTimer)
-   loading=false;updateControls();build();status('');t=0;reducedMotion()?finish():play()
+   loading=false;build(true);resetOriginal();status('')
  }
  p.onerror=()=>{release();fail('无法读取图片，请换一张 PNG、JPEG、WebP 或 GIF。')}
  p.src=url
 }
 $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''}
-$('home').onclick=()=>load()
 window.ondragover=e=>{if(e.dataTransfer?.types.includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy'}}
 window.ondrop=e=>{if(e.dataTransfer?.files.length){e.preventDefault();load(e.dataTransfer.files[0])}}
 function pointer(e){
@@ -131,18 +147,23 @@ function pointer(e){
  if(j<0||j>=cols||k<0||k>=rows){pt=null;lastPoint=null;paint();return}
  pt=[x,y]
  if(drag){
-   const m=mask.getContext('2d'),from=lastPoint||pt,dx=x-from[0],dy=y-from[1]
-   const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/40))
-   m.save();m.beginPath()
-   for(let n=0;n<=steps;n++){const px=from[0]+dx*n/steps,py=from[1]+dy*n/steps;m.moveTo(px+85,py);m.arc(px,py,85,0,Math.PI*2)}
-   m.clip();m.fillStyle=bg;m.fillRect(x0,y0,w,h);m.drawImage(img,x0,y0,w,h);m.restore();lastPoint=pt
+   // Accumulate an opaque round stroke as coverage, then composite the full
+   // original once. Never repeatedly clip and paint translucent image edges.
+   const m=mask.getContext('2d'),from=lastPoint||pt
+   m.fillStyle=m.strokeStyle='#fff';m.lineWidth=170;m.lineCap='round';m.lineJoin='round'
+   m.beginPath();m.moveTo(from[0],from[1]);m.lineTo(x,y);m.stroke()
+   m.beginPath();m.arc(x,y,85,0,Math.PI*2);m.fill()
+   const r=reveal.getContext('2d')
+   r.clearRect(0,0,N,N);r.drawImage(original,0,0)
+   r.save();r.globalCompositeOperation='destination-in';r.drawImage(mask,0,0);r.restore()
+   hasPaint=true;lastPoint=pt;updateControls()
  }
  status('['+j+', '+k+'] RGB '+pix.slice(4*i,4*i+3).join(' ')+' → '+Math.round(lum[i]*255)+' → '+(chars[i]===' '?'space':chars[i]))
  paint()
 }
 c.onpointerdown=e=>{
- if(!img||loading||activePointer!==null||e.button!==0)return
- flushBuild();finish();c.setPointerCapture(e.pointerId);activePointer=e.pointerId;drag=true;pointer(e)
+ if(!img||loading||activePointer!==null||e.button!==0||t!==8000)return
+ flushBuild();c.setPointerCapture(e.pointerId);activePointer=e.pointerId;drag=true;pointer(e)
 }
 c.onpointermove=pointer
 c.onpointerleave=()=>{if(img&&!drag){pt=null;paint()}}
@@ -171,7 +192,7 @@ function svgText(){
 $('svg').onclick=()=>{if(ready())out(svgText(),'image/svg+xml;charset=utf-8','svg')}
 $('m').onclick=async()=>{
  if(!ready())return
- finish();if(cats&&!reducedMotion()){blink=true;paint();clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{blink=false;paint()},350)}
+ if(t===8000&&cats&&!reducedMotion()){blink=true;paint();clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{blink=false;paint()},350)}
  const Audio=window.AudioContext||window.webkitAudioContext
  if(!Audio){status('当前浏览器不支持声音播放');return}
  try{
