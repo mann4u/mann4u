@@ -88,7 +88,7 @@
 <text x="494" y="78" fill="#f5c2e7" >Role</text>
 <path d="M539.8 74H776.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="78" fill="#89b4fa" text-anchor="end">AI Agent Developer</text>
 <text x="494" y="97" fill="#f5c2e7" >Uptime</text>
-<path d="M558.2 93H712" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="97" fill="#89b4fa" text-anchor="end">7 years, 2 months, 7 days</text>
+<path d="M558.2 93H712" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="97" fill="#89b4fa" text-anchor="end">7 years, 2 months, 8 days</text>
 <text x="494" y="116" fill="#f5c2e7" >Off duty</text>
 <path d="M576.6 112H712" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="116" fill="#89b4fa" text-anchor="end">Football, Hiking, Fitness</text>
 <text x="494" y="142" fill="#a6e3a1" font-weight="bold">~/tech-stack</text>
@@ -116,8 +116,8 @@
 <text x="494" y="411" fill="#f5c2e7" >Repos</text>
 <path d="M549 407H748.8" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="411" fill="#89b4fa" text-anchor="end">6 non-forks / 4 forks</text>
 <text x="494" y="430" fill="#f5c2e7" >Commits</text>
-<path d="M567.4 426H914.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="430" fill="#89b4fa" text-anchor="end">159</text>
+<path d="M567.4 426H914.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="430" fill="#89b4fa" text-anchor="end">311</text>
 <text x="494" y="449" fill="#f5c2e7" >Lines</text>
-<path d="M549 445H804" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="449" fill="#89b4fa" text-anchor="end"><tspan fill="#a6e3a1">+34,684</tspan> / <tspan fill="#f38ba8">−264</tspan></text>
+<path d="M549 445H785.6" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="449" fill="#89b4fa" text-anchor="end"><tspan fill="#a6e3a1">+31,236</tspan> / <tspan fill="#f38ba8">−2,078</tspan></text>
 <text x="494" y="480" fill="#a6e3a1" >$ </text>
 <rect class="cursor" x="515" y="465" width="10" height="18" fill="#a6e3a1"/><rect x="751" y="463" width="25" height="19" fill="#737895"/><rect x="776" y="463" width="25" height="19" fill="#f5c2e7"/><rect x="801" y="463" width="25" height="19" fill="#fab387"/><rect x="826" y="463" width="25" height="19" fill="#e5c07b"/><rect x="851" y="463" width="25" height="19" fill="#a6e3a1"/><rect x="876" y="463" width="25" height="19" fill="#89b4fa"/><rect x="901" y="463" width="25" height="19" fill="#b4befe"/><rect x="926" y="463" width="25" height="19" fill="#cdd6f4"/></g></svg>
