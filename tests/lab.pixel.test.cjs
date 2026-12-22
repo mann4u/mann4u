@@ -8,7 +8,7 @@ function fixture(){
  screen.setPointerCapture=()=>{};
  function element(id){
   if(id==='screen')return screen
-  if(!elements.has(id))elements.set(id,{value:({cols:160,contrast:100,brightness:100,gamma:20,timeline:0})[id]||0,selectedIndex:0,checked:false,disabled:false,textContent:'',insertAdjacentHTML(){}})
+  if(!elements.has(id))elements.set(id,{value:({cols:160,contrast:100,brightness:100,gamma:20,timeline:0})[id]||0,selectedIndex:0,checked:false,disabled:false,dataset:{},textContent:'',insertAdjacentHTML(){}})
   return elements.get(id)
  }
  const document={getElementById:element,createElement:()=>createCanvas(1,1),querySelector:element,querySelectorAll:()=>['set','color','effect'].map(element)}

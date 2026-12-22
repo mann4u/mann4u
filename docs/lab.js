@@ -97,9 +97,48 @@ function paint(){
  if(pt&&t===8000&&!drag){
  ctx.save();ctx.beginPath();ctx.arc(...pt,125,0,7);ctx.clip();ctx.drawImage(original,0,0);ctx.restore()
  }
- if(blink&&cats)for(const [x,y] of [[.19,.28],[.4,.306],[.44,.774],[.655,.62]]){
- ctx.fillStyle=bg;ctx.beginPath();ctx.ellipse(x*N,y*N,79,58,0,0,7);ctx.fill();ctx.strokeStyle='#acf1cb';ctx.lineWidth=7;ctx.beginPath();ctx.arc(x*N,y*N-66,90,.8,2.34);ctx.stroke()
+ if(blink&&cats)drawCatEyes()
+}
+// Eye centers measured in the original 460 × 460 photo. Each pair follows
+// its own head tilt: the upper cat leans right and the lower cat leans left.
+const catEyes=[
+ [88,124,25,21,9.4,-1,'#af926e'],
+ [185,140,29,21,9.4,1,'#ab8b65'],
+ [203,355,30,29,-35.4,-1,'#cfbba9'],
+ [301,286,29,28,-35.4,1,'#cfb28e']
+]
+function drawCatEyes(){
+ const ascii=t>=8000
+ ctx.save();ctx.translate(x0,y0);ctx.scale(w/460,h/460)
+ for(const [x,y,rx,ry,angle,side,fur] of catEyes){
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle*Math.PI/180)
+   // A feathered eyelid covers the existing eye instead of drawing a hard disc.
+   const lid=ascii?bg:t>=1200?(y<200?'#a0a0a0':'#c5c5c5'):fur
+   ctx.save();ctx.scale(rx,ry)
+   const fade=ctx.createRadialGradient(0,0,0,0,0,1)
+   fade.addColorStop(0,lid);fade.addColorStop(.72,lid);fade.addColorStop(1,lid+'00')
+   ctx.fillStyle=fade;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore()
+   // Rounded happy eye with a small outward eyelash, in local head coordinates.
+   ctx.strokeStyle=ascii?'#acf1cb':'#57392e';ctx.lineCap='round';ctx.lineJoin='round'
+   ctx.lineWidth=3.7;ctx.beginPath()
+   ctx.moveTo(-rx*.63,ry*.12);ctx.quadraticCurveTo(0,-ry*.80,rx*.63,ry*.12);ctx.stroke()
+   ctx.lineWidth=2.3;ctx.beginPath()
+   ctx.moveTo(side*rx*.57,ry*.04);ctx.quadraticCurveTo(side*rx*.78,-ry*.04,side*rx*.80,-ry*.23);ctx.stroke()
+   // A tiny rosy accent at the outer corner adds expression.
+   ctx.strokeStyle=ascii?'#f5a9b8':'#d88383';ctx.lineWidth=2.8;ctx.beginPath()
+   ctx.moveTo(side*rx*.57,ry*.46);ctx.lineTo(side*rx*.76,ry*.44);ctx.stroke()
+   ctx.restore()
  }
+ ctx.restore()
+}
+function clearCatBlink(){
+ clearTimeout(blinkTimer);blink=false;$('cat-face').dataset.blink='false'
+}
+function blinkCat(){
+ clearCatBlink()
+ if(cats){blink=true;paint()}
+ else $('cat-face').dataset.blink='true'
+ blinkTimer=setTimeout(()=>{clearCatBlink();paint()},reducedMotion()?300:650)
 }
 function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=t===0?'▶ 开始':t>=8000?'↻ 重播':'▶ 继续'}
 function play(){if(!img||loading)return;flushBuild();stop();clearMask();if(t>=8000)t=0;start=performance.now()-t;$('play').textContent='Ⅱ 暂停'
@@ -130,7 +169,7 @@ function load(file){
  p.onload=()=>{
    release();if(id!==seq)return
    if(!p.naturalWidth||!p.naturalHeight||p.naturalWidth*p.naturalHeight>40_000_000){fail('图片尺寸过大或无效，请缩小后重试（最多 4000 万像素）。');return}
-   stop();cancelBuild();img=p;cats=!file;blink=false;clearTimeout(blinkTimer)
+   stop();cancelBuild();img=p;cats=!file;clearCatBlink()
    loading=false;build(true);resetOriginal();status('')
  }
  p.onerror=()=>{release();fail('无法读取图片，请换一张 PNG、JPEG、WebP 或 GIF。')}
@@ -192,7 +231,7 @@ function svgText(){
 $('svg').onclick=()=>{if(ready())out(svgText(),'image/svg+xml;charset=utf-8','svg')}
 $('m').onclick=async()=>{
  if(!ready())return
- if(t===8000&&cats&&!reducedMotion()){blink=true;paint();clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{blink=false;paint()},350)}
+ blinkCat()
  const Audio=window.AudioContext||window.webkitAudioContext
  if(!Audio){status('当前浏览器不支持声音播放');return}
  try{

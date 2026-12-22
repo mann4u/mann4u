@@ -2,19 +2,19 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/lab.js'),'utf8');
 function fixture(){
  const elements=new Map(),images=[],frames=new Map(),downloads=[],revoked=[],clipboard=[],created=[];
- let handle=0;
+ let handle=0;const timers=new Map();
  function element(id){
   if(elements.has(id))return elements.get(id)
-  const e={id,value:({cols:160,contrast:100,brightness:100,gamma:20,timeline:0})[id]||0,selectedIndex:0,checked:false,disabled:false,textContent:'',width:1440,height:1440,style:{},
+  const e={id,value:({cols:160,contrast:100,brightness:100,gamma:20,timeline:0})[id]||0,selectedIndex:0,checked:false,disabled:false,dataset:{},textContent:'',width:1440,height:1440,style:{},
    insertAdjacentHTML(){},getBoundingClientRect(){return {left:0,top:0,width:720,height:720}},setPointerCapture(){},remove(){},click(){if(this.download)downloads.push(this.download)},
-   getContext(){return this.context ||= {clearRect(){},fillRect(){},drawImage(){},beginPath(){},save(){},restore(){},clip(){},rect(){},arc(){},ellipse(){},stroke(){},fill(){},moveTo(){},lineTo(){},putImageData(){},fillText(){},measureText(){return {width:9}},getImageData(x,y,w,h){const a=new Uint8ClampedArray(w*h*4);for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=Math.floor(i/4%256);a[i+3]=255}return {data:a}}}},
+   getContext(){return this.context ||= {clearRect(){},fillRect(){},drawImage(){},beginPath(){},save(){},restore(){},clip(){},rect(){},arc(){},ellipse(){},translate(){},scale(){},rotate(){},quadraticCurveTo(){},createRadialGradient(){return {addColorStop(){}}},stroke(){},fill(){},moveTo(){},lineTo(){},putImageData(){},fillText(){},measureText(){return {width:9}},getImageData(x,y,w,h){const a=new Uint8ClampedArray(w*h*4);for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=Math.floor(i/4%256);a[i+3]=255}return {data:a}}}},
    toBlob(cb){cb(new Blob(['png']))}
   };elements.set(id,e);return e
  }
  const doc={getElementById:element,createElement:(name)=>element(name+'-'+ ++handle),querySelector:element,querySelectorAll:()=>['set','color','effect'].map(element),body:{append(){}}};
- const ctx=vm.createContext({document:doc,window:{},Image:class{constructor(){images.push(this)}},URL:{createObjectURL(blob){created.push(blob);return 'blob:'+created.length},revokeObjectURL(url){revoked.push(url)}},Blob,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>{frames.set(++handle,f);return handle},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>0},setTimeout:()=>1,clearTimeout(){},navigator:{clipboard:{writeText:async s=>clipboard.push(s)}},console})
+ const ctx=vm.createContext({document:doc,window:{},Image:class{constructor(){images.push(this)}},URL:{createObjectURL(blob){created.push(blob);return 'blob:'+created.length},revokeObjectURL(url){revoked.push(url)}},Blob,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>{frames.set(++handle,f);return handle},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>0},setTimeout:fn=>{timers.set(++handle,fn);return handle},clearTimeout:id=>timers.delete(id),navigator:{clipboard:{writeText:async s=>clipboard.push(s)}},console})
  vm.runInContext(source,ctx)
- return {element,images,frames,downloads,revoked,clipboard,created,ctx,eval:s=>vm.runInContext(s,ctx),decode(w=640,h=640,index=images.length-1){Object.assign(images[index],{naturalWidth:w,naturalHeight:h,width:w,height:h});images[index].onload()},tick(){for(const [id,fn] of [...frames]){frames.delete(id);fn(8000)}}}
+ return {element,images,frames,timers,downloads,revoked,clipboard,created,ctx,eval:s=>vm.runInContext(s,ctx),decode(w=640,h=640,index=images.length-1){Object.assign(images[index],{naturalWidth:w,naturalHeight:h,width:w,height:h});images[index].onload()},tick(){for(const [id,fn] of [...frames]){frames.delete(id);fn(8000)}}}
 }
 test('initial loading guards, then default example waits on original',()=>{const f=fixture();assert.equal(f.element('png').disabled,true);f.element('png').onclick();assert.equal(f.downloads.length,0);f.decode();assert.equal(f.element('png').disabled,false);assert.equal(f.eval('t'),0);assert.equal(f.frames.size,0);assert.equal(f.element('play').textContent,'▶ 开始');assert.equal(f.element('meta').textContent,'160 × 80 · 12,800')})
 test('geometry preserves aspect ratio and limits tall grid',()=>{let f=fixture();for(const [w,h] of [[10000,100],[100,10000],[1,10000],[640,480],[480,640]]){let g=f.eval('geometry('+w+','+h+',300)');assert.ok(Math.abs(g.w/g.h-w/h)<1e-10);assert.ok(g.cols>=1&&g.cols<=300&&g.rows>=1&&g.rows<=600&&g.cols*g.rows<=60000);assert.ok(g.x0>=0&&g.y0>=0)}})
@@ -27,3 +27,10 @@ test('pointer click reveals a cell, drag updates, clearing and cancel reset poin
 test('grayscale changes colorful RGB into luminance but preserves alpha',()=>{const f=fixture();assert.deepEqual(Array.from(f.eval('grayscale(new Uint8ClampedArray([255,0,0,255,0,255,0,128,0,0,255,0]))')),[54,54,54,255,182,182,182,128,18,18,18,0])})
 test('parameter edits, clicking canvas and export never start playback from original',()=>{const f=fixture();f.decode();f.element('brightness').value=60;f.element('aside').oninput({target:f.element('brightness')});f.element('svg').onclick();assert.equal(f.eval('t'),0);assert.equal(f.frames.size,0);f.element('screen').onpointerdown({button:0,pointerId:1,clientX:200,clientY:200});assert.equal(f.eval('t'),0);f.element('play').onclick();f.element('play').onclick();assert.equal(f.frames.size,0);assert.equal(f.element('play').textContent,'▶ 开始')})
 test('new import returns to original, even after previous conversion',()=>{const f=fixture();f.decode();f.element('timeline').value=8000;f.element('timeline').oninput();f.eval('load({size:4,type:"image/png"})');f.decode(800,600);assert.equal(f.eval('t'),0);assert.equal(f.frames.size,0);assert.equal(f.element('play').textContent,'▶ 开始')})
+
+test('default cats blink without changing animation position; imported images blink only in header',async()=>{
+ const f=fixture();f.decode();await f.element('m').onclick();assert.equal(f.eval('t'),0);assert.equal(f.eval('blink'),true);assert.equal(f.element('cat-face').dataset.blink,'false')
+ f.eval('load({size:4,type:"image/png"})');f.decode(800,600);assert.equal(f.eval('blink'),false);assert.equal(f.element('cat-face').dataset.blink,'false')
+ await f.element('m').onclick();assert.equal(f.eval('t'),0);assert.equal(f.eval('blink'),false);assert.equal(f.element('cat-face').dataset.blink,'true')
+ for(const fn of f.timers.values())fn();assert.equal(f.element('cat-face').dataset.blink,'false')
+})
