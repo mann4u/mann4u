@@ -72,6 +72,38 @@ const used=bottom-33+gap*rows.length
 const top=59+Math.max(0,(390-used)/2)
 rows.forEach((row,i)=>{row.y=Math.round(top+row.y-33+gap*(i+1))})
 const height=Math.max(530,140+Math.ceil(used))
+// Each glyph occupies an 8 x 16 cell, independent of local fonts.
+function portrait(pixels,dark){
+ const glyphs=[
+   'M2 11h4v4H2z',
+   'M2 4h4v3H2zM2 11h4v3H2z',
+   'M3 3h2v4h3v2H5v4H3V9H0V7h3z',
+   'M0 3h3l1 3 1-3h3L6 8l2 5H5l-1-3-1 3H0l2-5z',
+   'M1 2h2v12H1zM5 2h2v12H5zM0 5h8v2H0zM0 9h8v2H0z'
+ ]
+ const opacity=[1,1,1,1,.79,.53,.67,.83,1]
+ const ramp=[0,1,2,3,4,5,6,7,7,8,8,9]
+ let out='<defs>'+glyphs.map((d,i)=>'<path id="g'+(i+1)+'" opacity="'+opacity[i]+'" d="'+d+'"/>').join('')+'</defs>\n'
+ out+='<g xmlns:xlink="http://www.w3.org/1999/xlink" transform="translate(23 45) scale(0.3421875)">\n'
+ for(let y=0;y<80;y++){
+   out+='<g transform="translate(0 '+y*16+')">'
+   for(let x=0;x<160;x++){
+     const p=pixels[y*160+x]
+     const id=ramp[Math.round((dark?Math.sqrt(p*255):255-p)*11/255)]
+     if(id>=6){
+       const start=x
+       while(x+1<160){
+         const next=pixels[y*160+x+1]
+         if(ramp[Math.round((dark?Math.sqrt(next*255):255-next)*11/255)]!==id)break
+         x++
+       }
+       out+='<path shape-rendering="crispEdges" opacity="'+opacity[id-1]+'" d="M'+start*8+' 0h'+(x-start+1)*8+'v16H'+start*8+'z"/>'
+     }else if(id)out+='<use x="'+x*8+'" xlink:href="#g'+id+'"/>'
+   }
+   out+='</g>\n'
+ }
+ return out+'</g>\n'
+}
 for(const dark of [true,false]) for(const mobile of [false,true]){
  const W=mobile?500:985,H=mobile?height+260:height
  const [bg,ink,key,val,sub,green]=dark?['#1e1e2e','#cdd6f4','#f5c2e7','#89b4fa','#737895','#a6e3a1']:['#eff1f5','#4c4f69','#8839ef','#1e66f5','#9399b2','#167241']
@@ -79,14 +111,8 @@ for(const dark of [true,false]) for(const mobile of [false,true]){
 <title>Mann · two cats and a terminal</title>
 <style>text{white-space:pre}@media(prefers-reduced-motion:no-preference){.cursor{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}.portrait{animation:reveal .8s ease-out}@keyframes reveal{from{opacity:.3}}}</style>
 <rect width="${W}" height="${H}" rx="16" fill="${bg}"/>
-<g transform="${mobile?'translate(80 -16) scale(.70)':'translate(0 '+((height-530)/2)+')'}" class="portrait" font-size="4.54" xml:space="preserve">\n`
- const ramp=' .:+x#░▒▒▓▓█'
- for(let i=0;i<80;i++){
- let line=''
- for(let p of pixels.subarray(i*160,i*160+160))line+=ramp[Math.round((dark?Math.sqrt(p*255):255-p)*11/255)]
- svg+=`<text x="23" y="${49+i*5.475}" textLength="438" lengthAdjust="spacingAndGlyphs">${line}</text>\n`
- }
- svg+='</g>\n'
+<g transform="${mobile?'translate(80 -16) scale(.70)':'translate(0 '+((height-530)/2)+')'}" class="portrait">\n`
+ svg+=portrait(pixels,dark)+'</g>\n'
  function label(x,y,s,c=ink,extra=''){svg+=`<text x="${x}" y="${y}" fill="${c}" ${extra}>${s}</text>\n`}
  if(mobile)svg+='<g transform="translate(-472 287)">'
  label(494,top,'mann4u@github',green,'font-weight="bold" font-size="19"')
