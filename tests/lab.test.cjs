@@ -41,10 +41,10 @@ test('photo blink moves local eye pixels while preserving pixels outside the eye
  f.ctx.input=src;f.ctx.output=src.slice();f.eval('eyeWarp(input,output,1)');const out=f.ctx.output;const center=(124*n+88)*4;assert.ok(out[center]>150);assert.equal(out[0],200);assert.equal(out[(400*n+400)*4],200);assert.equal(out[center+3],255)
 })
 
-test('playful wink staggers two cats, animates glints, and restores the unmodified image',()=>{
+test('playful wink synchronizes both cats and glints, and restores the unmodified image',()=>{
  const f=fixture(false);f.decode();const before=f.eval('txt()');f.eval('blinkCat()')
- const observed=[];while(f.timers.size){observed.push(Array.from(f.eval('blinkFrame.sparks')));const [id,fn]=f.timers.entries().next().value;f.timers.delete(id);fn()}
- assert.deepEqual(observed,[[.55,0],[1,.65],[.55,1],[0,.45]])
+ const observed=[];while(f.timers.size){observed.push(Array.from(f.eval('blinkFrame.sparks')));assert.equal(f.eval('blinkFrame.eyes[1]'),f.eval('blinkFrame.eyes[2]'));const [id,fn]=f.timers.entries().next().value;f.timers.delete(id);fn()}
+ assert.deepEqual(observed,[[.55,.55],[1,1],[.55,.55],[.15,.15]])
  assert.equal(f.eval('blink'),false);assert.equal(f.eval('blinkFrame'),null);assert.equal(f.eval('t'),0);assert.equal(f.eval('txt()'),before)
 })
 test('independent eye warp leaves the non-winking eye unchanged',()=>{

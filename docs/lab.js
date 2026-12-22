@@ -181,20 +181,19 @@ function makeBlinkFrames(){
  const srcCanvas=layer();srcCanvas.width=srcCanvas.height=460
  const source=srcCanvas.getContext('2d',{willReadFrequently:true});source.drawImage(img,0,0,460,460)
  const src=source.getImageData(0,0,460,460).data
- // Give each cat its own wink, leaving the opposite eye open.
- // The lower cat responds a beat later, instead of all four eyes moving together.
+ // Both cats wink together, leaving their other eyes open.
  const poses=[
-   {eyes:[0,.65,0,0],sparks:[.55,0]},
-   {eyes:[0,1,.70,0],sparks:[1,.65]},
-   {eyes:[0,.30,1,0],sparks:[.55,1]},
-   {eyes:[0,0,.35,0],sparks:[0,.45]}
+   {eyes:[0,.65,.65,0],sparks:[.55,.55]},
+   {eyes:[0,1,1,0],sparks:[1,1]},
+   {eyes:[0,.30,.30,0],sparks:[.55,.55]},
+   {eyes:[0,0,0,0],sparks:[.15,.15]}
  ]
  return poses.map(({eyes,sparks})=>{
    const color=layer(),gray=layer();color.width=color.height=gray.width=gray.height=460
    const ctx=color.getContext('2d'),pixels=ctx.getImageData(0,0,460,460)
    pixels.data.set(src);eyeWarp(src,pixels.data,eyes);ctx.putImageData(pixels,0,0)
    grayscale(pixels.data);gray.getContext('2d').putImageData(pixels,0,0)
-   return {color,gray,grid:null,art:null,sparks}
+   return {color,gray,grid:null,art:null,eyes,sparks}
  })
 }
 function ensureBlinkArt(frame){
@@ -214,7 +213,7 @@ function blinkCat(){
  }
  if(!blinkFrames.length)blinkFrames=makeBlinkFrames()
  blink=true
- // A playful wink-and-answer with a little sparkle at each eye's outer corner.
+ // A synchronized playful wink with a sparkle at each eye's outer corner.
  const order=reducedMotion()?[1]:[0,1,2,3],durations=reducedMotion()?[300]:[90,210,230,130]
  let i=0
  function next(){
