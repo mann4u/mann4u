@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/lab.js'),'utf8');
-function fixture(){
+function fixture(reduce=true){
  const elements=new Map(),images=[],frames=new Map(),downloads=[],revoked=[],clipboard=[],created=[];
  let handle=0;const timers=new Map();
  function element(id){
@@ -12,7 +12,7 @@ function fixture(){
   };elements.set(id,e);return e
  }
  const doc={getElementById:element,createElement:(name)=>element(name+'-'+ ++handle),querySelector:element,querySelectorAll:()=>['set','color','effect'].map(element),body:{append(){}}};
- const ctx=vm.createContext({document:doc,window:{},Image:class{constructor(){images.push(this)}},URL:{createObjectURL(blob){created.push(blob);return 'blob:'+created.length},revokeObjectURL(url){revoked.push(url)}},Blob,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>{frames.set(++handle,f);return handle},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>0},setTimeout:fn=>{timers.set(++handle,fn);return handle},clearTimeout:id=>timers.delete(id),navigator:{clipboard:{writeText:async s=>clipboard.push(s)}},console})
+ const ctx=vm.createContext({document:doc,window:{},Image:class{constructor(){images.push(this)}},URL:{createObjectURL(blob){created.push(blob);return 'blob:'+created.length},revokeObjectURL(url){revoked.push(url)}},Blob,matchMedia:()=>({matches:reduce}),requestAnimationFrame:f=>{frames.set(++handle,f);return handle},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>0},setTimeout:fn=>{timers.set(++handle,fn);return handle},clearTimeout:id=>timers.delete(id),navigator:{clipboard:{writeText:async s=>clipboard.push(s)}},console})
  vm.runInContext(source,ctx)
  return {element,images,frames,timers,downloads,revoked,clipboard,created,ctx,eval:s=>vm.runInContext(s,ctx),decode(w=640,h=640,index=images.length-1){Object.assign(images[index],{naturalWidth:w,naturalHeight:h,width:w,height:h});images[index].onload()},tick(){for(const [id,fn] of [...frames]){frames.delete(id);fn(8000)}}}
 }
@@ -39,4 +39,17 @@ test('effect changes always restart fourth stage, cancel prior playback, and kee
 test('photo blink moves local eye pixels while preserving pixels outside the eye region',()=>{const f=fixture(),n=460;const src=new Uint8ClampedArray(n*n*4);for(let i=0;i<src.length;i+=4){src[i]=src[i+1]=src[i+2]=200;src[i+3]=255}
  for(let y=109;y<=139;y++)for(let x=68;x<=108;x++){const i=(y*n+x)*4;src[i]=src[i+1]=src[i+2]=20}
  f.ctx.input=src;f.ctx.output=src.slice();f.eval('eyeWarp(input,output,1)');const out=f.ctx.output;const center=(124*n+88)*4;assert.ok(out[center]>150);assert.equal(out[0],200);assert.equal(out[(400*n+400)*4],200);assert.equal(out[center+3],255)
+})
+
+test('playful wink staggers two cats, animates glints, and restores the unmodified image',()=>{
+ const f=fixture(false);f.decode();const before=f.eval('txt()');f.eval('blinkCat()')
+ const observed=[];while(f.timers.size){observed.push(Array.from(f.eval('blinkFrame.sparks')));const [id,fn]=f.timers.entries().next().value;f.timers.delete(id);fn()}
+ assert.deepEqual(observed,[[.55,0],[1,.65],[.55,1],[0,.45]])
+ assert.equal(f.eval('blink'),false);assert.equal(f.eval('blinkFrame'),null);assert.equal(f.eval('t'),0);assert.equal(f.eval('txt()'),before)
+})
+test('independent eye warp leaves the non-winking eye unchanged',()=>{
+ const f=fixture(),n=460,src=new Uint8ClampedArray(n*n*4);for(let i=0;i<src.length;i+=4){src[i]=src[i+1]=src[i+2]=200;src[i+3]=255}
+ for(const [cx,cy] of [[88,124],[185,140]])for(let y=cy-15;y<=cy+15;y++)for(let x=cx-20;x<=cx+20;x++){const i=(y*n+x)*4;src[i]=src[i+1]=src[i+2]=20}
+ f.ctx.input=src;f.ctx.output=src.slice();f.eval('eyeWarp(input,output,[0,1,0,0])')
+ assert.equal(f.ctx.output[(124*n+88)*4],20);assert.ok(f.ctx.output[(140*n+185)*4]>150)
 })

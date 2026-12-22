@@ -110,6 +110,31 @@ function paint(){
  if(pt&&t===8000&&!drag){
  ctx.save();ctx.beginPath();ctx.arc(...pt,125,0,7);ctx.clip();ctx.drawImage(original,0,0);ctx.restore()
  }
+ if(cats&&blink&&blinkFrame&&!reducedMotion())drawWinkSparkles(blinkFrame.sparks)
+}
+// Preview-only manga-style glints, drawn beyond the eyes instead of on the fur.
+// They are composited after the conversion and never contaminate the exports.
+function drawWinkSparkles(sparks){
+ const groups=[[222,118,12,7],[165,329,14,-15]]
+ ctx.save();ctx.translate(x0,y0);ctx.scale(w/460,h/460)
+ for(let i=0;i<groups.length;i++){
+   const strength=sparks[i];if(!strength)continue
+   const [x,y,r,angle]=groups[i]
+   ctx.save();ctx.globalAlpha=Math.min(1,strength+.18);ctx.translate(x,y);ctx.rotate(angle*Math.PI/180)
+   const star=(sx,sy,radius,color)=>{
+     ctx.beginPath();ctx.moveTo(sx,sy-radius);ctx.quadraticCurveTo(sx+radius*.16,sy-radius*.16,sx+radius*.76,sy)
+     ctx.quadraticCurveTo(sx+radius*.16,sy+radius*.16,sx,sy+radius)
+     ctx.quadraticCurveTo(sx-radius*.16,sy+radius*.16,sx-radius*.76,sy)
+     ctx.quadraticCurveTo(sx-radius*.16,sy-radius*.16,sx,sy-radius)
+     ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=9;ctx.fill()
+   }
+   const scale=.68+.32*strength
+   star(0,0,r*scale,'#fff1b8')
+   star(i===0?13:-13,-12,r*.48*scale,'#fff9e8')
+   star(i===0?16:-17,9,r*.31*scale,'#bff3d4')
+   ctx.restore()
+ }
+ ctx.restore()
 }
 // Inverse warp of the original eye and surrounding fur. No painted-on eyes,
 // flat color patches or added strokes: the actual eyelid texture closes.
@@ -122,7 +147,9 @@ const catEyes=[
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v))
 function eyeWarp(src,dst,closure){
  const size=460
- for(const [cx,cy,rx,ry,angle] of catEyes){
+ for(const [index,[cx,cy,rx,ry,angle]] of catEyes.entries()){
+   const amount=Array.isArray(closure)?closure[index]:closure
+   if(!amount)continue
    const theta=angle*Math.PI/180,cos=Math.cos(theta),sin=Math.sin(theta)
    const radius=Math.ceil(Math.hypot(rx*1.25,ry*2.65))
    for(let y=Math.max(0,cy-radius);y<Math.min(size,cy+radius);y++)for(let x=Math.max(0,cx-radius);x<Math.min(size,cx+radius);x++){
@@ -132,7 +159,7 @@ function eyeWarp(src,dst,closure){
      const smooth=1-edge*edge,half=ry*Math.sqrt(smooth)
      const top=-ry*2.55,bottom=ry*2.55
      if(v<=top||v>=bottom)continue
-     const aperture=half*closure*.99
+     const aperture=half*amount*.99
      const upper=-half+1.46*aperture,lower=half-.54*aperture
      let sv
      if(v<upper)sv=top+(v-top)*(-half-top)/(upper-top)
@@ -154,12 +181,20 @@ function makeBlinkFrames(){
  const srcCanvas=layer();srcCanvas.width=srcCanvas.height=460
  const source=srcCanvas.getContext('2d',{willReadFrequently:true});source.drawImage(img,0,0,460,460)
  const src=source.getImageData(0,0,460,460).data
- return [.38,.76,1].map(closure=>{
+ // Give each cat its own wink, leaving the opposite eye open.
+ // The lower cat responds a beat later, instead of all four eyes moving together.
+ const poses=[
+   {eyes:[0,.65,0,0],sparks:[.55,0]},
+   {eyes:[0,1,.70,0],sparks:[1,.65]},
+   {eyes:[0,.30,1,0],sparks:[.55,1]},
+   {eyes:[0,0,.35,0],sparks:[0,.45]}
+ ]
+ return poses.map(({eyes,sparks})=>{
    const color=layer(),gray=layer();color.width=color.height=gray.width=gray.height=460
    const ctx=color.getContext('2d'),pixels=ctx.getImageData(0,0,460,460)
-   pixels.data.set(src);eyeWarp(src,pixels.data,closure);ctx.putImageData(pixels,0,0)
+   pixels.data.set(src);eyeWarp(src,pixels.data,eyes);ctx.putImageData(pixels,0,0)
    grayscale(pixels.data);gray.getContext('2d').putImageData(pixels,0,0)
-   return {color,gray,grid:null,art:null}
+   return {color,gray,grid:null,art:null,sparks}
  })
 }
 function ensureBlinkArt(frame){
@@ -179,8 +214,8 @@ function blinkCat(){
  }
  if(!blinkFrames.length)blinkFrames=makeBlinkFrames()
  blink=true
- // Close quickly, briefly hold, reopen quickly; photo frames stay aligned.
- const order=reducedMotion()?[2]:[0,1,2,1,0],durations=reducedMotion()?[280]:[45,45,200,55,55]
+ // A playful wink-and-answer with a little sparkle at each eye's outer corner.
+ const order=reducedMotion()?[1]:[0,1,2,3],durations=reducedMotion()?[300]:[90,210,230,130]
  let i=0
  function next(){
    if(i>=order.length){clearCatBlink();draw();return}
