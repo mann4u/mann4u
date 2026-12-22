@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id),c=$('screen'),ctx=c.getContext('2d'), la
 for(const x of [art,mask,reveal,original,gray,base])x.width=x.height=N
 let img,w,h,x0,y0,cols,rows,chars,pix,lum,colors,raf,t=0,start,drag=false,pt,blink=false,cats=true,seq=0
 let revealScores,columnScores
+let blinkFrame=null,blinkFrames=[]
 let lastPoint,blinkTimer,hasPaint=false,loading=false,buildFrame=0,activePointer=null,audio
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const exportIds=['png','svg','txt','md'], controlIds=['timeline','play','reset','clear','m','cols','contrast','brightness','gamma','set','color','effect','invert',...exportIds]
@@ -39,26 +40,35 @@ function build(newSource=false){
  for(const [k] of opts)$(k+'Out').value=k==='gamma'?(value(k)/10).toFixed(1):(k==='cols'&&cols!==value(k)?value(k)+' → '+cols:value(k))+(k==='cols'?'':'%')
  if(newSource)prepareSource()
  grid.width=grayGrid.width=cols;grid.height=grayGrid.height=rows
- const g=grid.getContext('2d',{willReadFrequently:true}),a=art.getContext('2d')
- g.fillStyle=bg;g.fillRect(0,0,cols,rows);g.imageSmoothingQuality='high';g.drawImage(img,0,0,cols,rows)
- pix=g.getImageData(0,0,cols,rows).data
- const grayPixels=g.getImageData(0,0,cols,rows);grayscale(grayPixels.data);grayGrid.getContext('2d').putImageData(grayPixels,0,0)
+ const result=renderFrame(img,grid,grayGrid,art)
+ ;({pix,chars,colors,lum}=result)
+ // The same original blink frames can be reused after a parameter change;
+ // only their sampled and character layers need rebuilding.
+ for(const frame of blinkFrames){frame.art=null;frame.grid=null}
+ revealScores=Float32Array.from({length:cols*rows},(_,i)=>(Math.sin(i%cols*12+Math.floor(i/cols)*41)*8000%1+1)%1)
+ columnScores=Float32Array.from({length:cols},(_,j)=>(Math.sin(j*18.1)*4000%1+1)%1)
+ $('meta').textContent=cols+' × '+rows+' · '+(cols*rows).toLocaleString()
+ clearMask()
+}
+function renderFrame(source,sampled,graySampled,output){
+ sampled.width=graySampled.width=cols;sampled.height=graySampled.height=rows
+ const g=sampled.getContext('2d',{willReadFrequently:true}),a=output.getContext('2d')
+ g.fillStyle=bg;g.fillRect(0,0,cols,rows);g.imageSmoothingQuality='high';g.drawImage(source,0,0,cols,rows)
+ const pix=g.getImageData(0,0,cols,rows).data
+ const grayPixels=g.getImageData(0,0,cols,rows);grayscale(grayPixels.data);graySampled.getContext('2d').putImageData(grayPixels,0,0)
  a.fillStyle=bg;a.fillRect(0,0,N,N);a.font=fontSize()+'px monospace';a.textBaseline='middle'
  const ramp=[' .:+x#░▒▒▓▓█',' .:-=+*#%@',' ⠁⠃⠇⡇⣇⣧⣷⣿'][$('set').selectedIndex],mode=$('color').selectedIndex
  const con=value('contrast')/100,bright=value('brightness')/100,pow=10/value('gamma'),inv=$('invert').checked
- chars=[];colors=[];lum=[]
- revealScores=Float32Array.from({length:cols*rows},(_,i)=>(Math.sin(i%cols*12+Math.floor(i/cols)*41)*8000%1+1)%1)
- columnScores=Float32Array.from({length:cols},(_,j)=>(Math.sin(j*18.1)*4000%1+1)%1)
+ const chars=[],colors=[],lum=[]
  for(let i=0;i<cols*rows;i++){
- const r=pix[i*4],g=pix[i*4+1],b=pix[i*4+2],v=(r*.2126+g*.7152+b*.0722)/255
- let l=Math.min(1,Math.max(0,((v-.5)*con+.5)*bright))**pow
- if(inv)l=1-l
- lum.push(l);chars.push(ramp[Math.round(l*(ramp.length-1))]);colors.push(mode===1?'rgb('+r+','+g+','+b+')':mode===2?'#69ff95':'#cdd6f4')
- if(chars[i]===' ')continue
- a.fillStyle=colors[i];a.fillText(chars[i],x0+i%cols*w/cols,y0+(Math.floor(i/cols)+.5)*h/rows,w/cols)
+   const r=pix[i*4],g=pix[i*4+1],b=pix[i*4+2],v=(r*.2126+g*.7152+b*.0722)/255
+   let l=Math.min(1,Math.max(0,((v-.5)*con+.5)*bright))**pow
+   if(inv)l=1-l
+   lum.push(l);chars.push(ramp[Math.round(l*(ramp.length-1))]);colors.push(mode===1?'rgb('+r+','+g+','+b+')':mode===2?'#69ff95':'#cdd6f4')
+   if(chars[i]===' ')continue
+   a.fillStyle=colors[i];a.fillText(chars[i],x0+i%cols*w/cols,y0+(Math.floor(i/cols)+.5)*h/rows,w/cols)
  }
- $('meta').textContent=cols+' × '+rows+' · '+(cols*rows).toLocaleString()
- clearMask()
+ return {pix,chars,colors,lum}
 }
 function fontSize(){return Math.min(w/cols*1.66,h/rows*.96)}
 function clearMask(){mask.getContext('2d').clearRect(0,0,N,N);reveal.getContext('2d').clearRect(0,0,N,N);hasPaint=false;pt=null;drag=false;lastPoint=null;activePointer=null;updateControls()}
@@ -69,14 +79,17 @@ function draw(){
  $('timeline').value=Math.round(t)
  const step=t<1200?0:t<2600?1:t<4000?2:t<8000?3:4
  $('stage').textContent=['01 原图','02 灰度','03 采样','04 字符映射','05 完成'][step]
+ const frame=cats&&blink?blinkFrame:null
+ if(frame&&step>=2)ensureBlinkArt(frame)
+ const charArt=frame?.art||art,sampleArt=frame?.grid||grayGrid
  const b=base.getContext('2d')
  b.fillStyle=bg;b.fillRect(0,0,N,N)
- if(step===4)b.drawImage(art,0,0)
+ if(step===4)b.drawImage(charArt,0,0)
  else{
  b.save();b.imageSmoothingEnabled=step<2
- if(step===0)b.drawImage(original,0,0)
- else if(step===1)b.drawImage(gray,0,0)
- else b.drawImage(grayGrid,x0,y0,w,h)
+ if(step===0){if(frame)b.drawImage(frame.color,x0,y0,w,h);else b.drawImage(original,0,0)}
+ else if(step===1){if(frame)b.drawImage(frame.gray,x0,y0,w,h);else b.drawImage(gray,0,0)}
+ else b.drawImage(sampleArt,x0,y0,w,h)
  b.restore()
  if(step===3){
  const p=(t-4000)/4000,mode=$('effect').selectedIndex
@@ -87,7 +100,7 @@ function draw(){
  if(mode===2)b.rect(x0+j*w/cols,y0,w/cols,h*Math.min(1,Math.max(0,1.5*p-rand*.5)))
  else for(let k=0;k<rows;k++)if(revealScores[k*cols+j]<p)b.rect(x0+j*w/cols,y0+k*h/rows,w/cols,h/rows)
  }
- b.clip();b.drawImage(art,0,0);b.restore()
+ b.clip();b.drawImage(charArt,0,0);b.restore()
  if(!mode){b.fillStyle='#acf1cb';b.fillRect(x0,y0+h*p,w,4)}
  }}
  paint()
@@ -97,51 +110,87 @@ function paint(){
  if(pt&&t===8000&&!drag){
  ctx.save();ctx.beginPath();ctx.arc(...pt,125,0,7);ctx.clip();ctx.drawImage(original,0,0);ctx.restore()
  }
- if(blink&&cats)drawCatEyes()
 }
-// Eye centers measured in the original 460 × 460 photo. Each pair follows
-// its own head tilt: the upper cat leans right and the lower cat leans left.
+// Inverse warp of the original eye and surrounding fur. No painted-on eyes,
+// flat color patches or added strokes: the actual eyelid texture closes.
 const catEyes=[
- [88,124,25,21,9.4,-1,'#af926e'],
- [185,140,29,21,9.4,1,'#ab8b65'],
- [203,355,30,29,-35.4,-1,'#cfbba9'],
- [301,286,29,28,-35.4,1,'#cfb28e']
+ [88,124,22,16,9.4],
+ [185,140,26,17,9.4],
+ [203,355,27,23,-35.4],
+ [301,286,26,22,-35.4]
 ]
-function drawCatEyes(){
- const ascii=t>=8000
- ctx.save();ctx.translate(x0,y0);ctx.scale(w/460,h/460)
- for(const [x,y,rx,ry,angle,side,fur] of catEyes){
-   ctx.save();ctx.translate(x,y);ctx.rotate(angle*Math.PI/180)
-   // A feathered eyelid covers the existing eye instead of drawing a hard disc.
-   const lid=ascii?bg:t>=1200?(y<200?'#a0a0a0':'#c5c5c5'):fur
-   ctx.save();ctx.scale(rx,ry)
-   const fade=ctx.createRadialGradient(0,0,0,0,0,1)
-   fade.addColorStop(0,lid);fade.addColorStop(.72,lid);fade.addColorStop(1,lid+'00')
-   ctx.fillStyle=fade;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore()
-   // Rounded happy eye with a small outward eyelash, in local head coordinates.
-   ctx.strokeStyle=ascii?'#acf1cb':'#57392e';ctx.lineCap='round';ctx.lineJoin='round'
-   ctx.lineWidth=3.7;ctx.beginPath()
-   ctx.moveTo(-rx*.63,ry*.12);ctx.quadraticCurveTo(0,-ry*.80,rx*.63,ry*.12);ctx.stroke()
-   ctx.lineWidth=2.3;ctx.beginPath()
-   ctx.moveTo(side*rx*.57,ry*.04);ctx.quadraticCurveTo(side*rx*.78,-ry*.04,side*rx*.80,-ry*.23);ctx.stroke()
-   // A tiny rosy accent at the outer corner adds expression.
-   ctx.strokeStyle=ascii?'#f5a9b8':'#d88383';ctx.lineWidth=2.8;ctx.beginPath()
-   ctx.moveTo(side*rx*.57,ry*.46);ctx.lineTo(side*rx*.76,ry*.44);ctx.stroke()
-   ctx.restore()
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v))
+function eyeWarp(src,dst,closure){
+ const size=460
+ for(const [cx,cy,rx,ry,angle] of catEyes){
+   const theta=angle*Math.PI/180,cos=Math.cos(theta),sin=Math.sin(theta)
+   const radius=Math.ceil(Math.hypot(rx*1.25,ry*2.65))
+   for(let y=Math.max(0,cy-radius);y<Math.min(size,cy+radius);y++)for(let x=Math.max(0,cx-radius);x<Math.min(size,cx+radius);x++){
+     const dx=x-cx,dy=y-cy,u=dx*cos+dy*sin,v=-dx*sin+dy*cos
+     const edge=Math.abs(u)/(rx*1.10)
+     if(edge>=1)continue
+     const smooth=1-edge*edge,half=ry*Math.sqrt(smooth)
+     const top=-ry*2.55,bottom=ry*2.55
+     if(v<=top||v>=bottom)continue
+     const aperture=half*closure*.99
+     const upper=-half+1.46*aperture,lower=half-.54*aperture
+     let sv
+     if(v<upper)sv=top+(v-top)*(-half-top)/(upper-top)
+     else if(v>lower)sv=half+(v-lower)*(bottom-half)/(bottom-lower)
+     else sv=-half+(v-upper)*2*half/(lower-upper)
+     // Bilinear resampling retains fur detail without pixel stair-stepping.
+     const sx=clamp(cx+u*cos-sv*sin,0,size-1),sy=clamp(cy+u*sin+sv*cos,0,size-1)
+     const ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(size-1,ix+1),jy=Math.min(size-1,iy+1)
+     const fx=sx-ix,fy=sy-iy,i=(y*size+x)*4
+     for(let k=0;k<3;k++){
+       const a=src[(iy*size+ix)*4+k]*(1-fx)+src[(iy*size+jx)*4+k]*fx
+       const b=src[(jy*size+ix)*4+k]*(1-fx)+src[(jy*size+jx)*4+k]*fx
+       dst[i+k]=a*(1-fy)+b*fy
+     }
+   }
  }
- ctx.restore()
+}
+function makeBlinkFrames(){
+ const srcCanvas=layer();srcCanvas.width=srcCanvas.height=460
+ const source=srcCanvas.getContext('2d',{willReadFrequently:true});source.drawImage(img,0,0,460,460)
+ const src=source.getImageData(0,0,460,460).data
+ return [.38,.76,1].map(closure=>{
+   const color=layer(),gray=layer();color.width=color.height=gray.width=gray.height=460
+   const ctx=color.getContext('2d'),pixels=ctx.getImageData(0,0,460,460)
+   pixels.data.set(src);eyeWarp(src,pixels.data,closure);ctx.putImageData(pixels,0,0)
+   grayscale(pixels.data);gray.getContext('2d').putImageData(pixels,0,0)
+   return {color,gray,grid:null,art:null}
+ })
+}
+function ensureBlinkArt(frame){
+ if(frame.art)return
+ const sampled=layer(),graySampled=layer(),output=layer();output.width=output.height=N
+ renderFrame(frame.color,sampled,graySampled,output)
+ frame.grid=graySampled;frame.art=output
 }
 function clearCatBlink(){
- clearTimeout(blinkTimer);blink=false;$('cat-face').dataset.blink='false'
+ clearTimeout(blinkTimer);blink=false;blinkFrame=null;$('cat-face').dataset.blink='false'
 }
 function blinkCat(){
  clearCatBlink()
- if(cats){blink=true;paint()}
- else $('cat-face').dataset.blink='true'
- blinkTimer=setTimeout(()=>{clearCatBlink();paint()},reducedMotion()?300:650)
+ if(!cats){
+   $('cat-face').dataset.blink='true'
+   blinkTimer=setTimeout(clearCatBlink,400);return
+ }
+ if(!blinkFrames.length)blinkFrames=makeBlinkFrames()
+ blink=true
+ // Close quickly, briefly hold, reopen quickly; photo frames stay aligned.
+ const order=reducedMotion()?[2]:[0,1,2,1,0],durations=reducedMotion()?[280]:[45,45,200,55,55]
+ let i=0
+ function next(){
+   if(i>=order.length){clearCatBlink();draw();return}
+   blinkFrame=blinkFrames[order[i]];draw()
+   blinkTimer=setTimeout(next,durations[i++])
+ }
+ next()
 }
 function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=t===0?'▶ 开始':t>=8000?'↻ 重播':'▶ 继续'}
-function play(){if(!img||loading)return;flushBuild();stop();clearMask();if(t>=8000)t=0;start=performance.now()-t;$('play').textContent='Ⅱ 暂停'
+function play(from){if(!img||loading)return;flushBuild();stop();clearMask();if(from!==undefined)t=from;else if(t>=8000)t=0;draw();start=performance.now()-t;$('play').textContent='Ⅱ 暂停'
  let last=-Infinity
  function tick(now){t=Math.max(0,Math.min(now-start,8000));if(now-last>=32||t===8000){draw();last=now}if(t<8000)raf=requestAnimationFrame(tick);else stop()}
  raf=requestAnimationFrame(tick)}
@@ -150,7 +199,7 @@ $('timeline').oninput=()=>{const target=value('timeline');flushBuild();t=target;
 $('play').onclick=()=>raf?stop():play()
 document.querySelector('aside').oninput=e=>{
  if(!img||loading)return
- if(e.target.id==='effect'){draw();return}
+ if(e.target.id==='effect'){play(4000);return}
  cancelBuild()
  // Coalesce rapid slider events to one rebuild per animation frame.
  buildFrame=requestAnimationFrame(()=>{buildFrame=0;build();draw()})
@@ -169,7 +218,7 @@ function load(file){
  p.onload=()=>{
    release();if(id!==seq)return
    if(!p.naturalWidth||!p.naturalHeight||p.naturalWidth*p.naturalHeight>40_000_000){fail('图片尺寸过大或无效，请缩小后重试（最多 4000 万像素）。');return}
-   stop();cancelBuild();img=p;cats=!file;clearCatBlink()
+   stop();cancelBuild();img=p;cats=!file;clearCatBlink();blinkFrames=[]
    loading=false;build(true);resetOriginal();status('')
  }
  p.onerror=()=>{release();fail('无法读取图片，请换一张 PNG、JPEG、WebP 或 GIF。')}
