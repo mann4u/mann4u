@@ -91,7 +91,7 @@
 <text x="494" y="78" fill="#f5c2e7" >Role</text>
 <path d="M539.8 74H776.4" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="78" fill="#89b4fa" text-anchor="end">AI Agent Developer</text>
 <text x="494" y="97" fill="#f5c2e7" >Uptime</text>
-<path d="M558.2 93H702.8" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="97" fill="#89b4fa" text-anchor="end">7 years, 2 months, 10 days</text>
+<path d="M558.2 93H702.8" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="97" fill="#89b4fa" text-anchor="end">7 years, 2 months, 11 days</text>
 <text x="494" y="116" fill="#f5c2e7" >Off duty</text>
 <path d="M576.6 112H712" stroke="#737895" stroke-dasharray="2 5"/><text x="951" y="116" fill="#89b4fa" text-anchor="end">Football, Hiking, Fitness</text>
 <text x="494" y="142" fill="#a6e3a1" font-weight="bold">~/tech-stack</text>
